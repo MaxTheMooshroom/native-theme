@@ -1,6 +1,7 @@
 // Helpers shared by the generators.
 
-use syn::{Ident, Type};
+use quote::ToTokens;
+use syn::{Ident, LitStr, Type};
 
 /// The name a widget struct registers under: its name without a trailing
 /// "Theme", in snake_case (`ButtonTheme` -> `"button"`,
@@ -39,4 +40,10 @@ pub(crate) fn is_type(ty: &Type, name: &str) -> bool {
         return seg.ident == name;
     }
     false
+}
+
+/// Convert a token into a string literal
+#[cfg(feature = "type-info")]
+pub(crate) fn to_string_literal(field: impl ToTokens) -> LitStr {
+    LitStr::new(&field.to_token_stream().to_string(), proc_macro2::Span::call_site())
 }

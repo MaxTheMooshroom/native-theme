@@ -291,6 +291,50 @@ fn derive_fields_inner(input: DeriveInput) -> syn::Result<proc_macro2::TokenStre
     })
 }
 
+#[cfg(feature = "type-info")]
+#[proc_macro_derive(EnumInfo, attributes(theme_layer))]
+pub fn derive_enum_info(input: TokenStream) -> TokenStream {
+    let input = parse_macro_input!(input as DeriveInput);
+
+    match derive_enum_info_inner(input) {
+        Ok(tokens) => tokens.into(),
+        Err(err) => err.to_compile_error().into(),
+    }
+}
+
+#[cfg(feature = "type-info")]
+fn derive_enum_info_inner(input: DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
+    let ident = input.ident;
+    let syn::Data::Enum(data) = input.data else {
+        return Err(syn::Error::new_spanned(
+            &ident,
+            "EnumInfo can only be derived on enums",
+        ));
+    };
+    let enum_name = util::to_string_literal(&ident);
+    
+    let None = data.variants.iter()
+        .filter(|v| !v.fields.is_empty())
+        .next() else {
+            return Err(syn::Error::new_spanned(
+                &ident,
+                "EnumInfo can only be derived on enums that only have unit variants",
+            ))
+        };
+
+    let variant_names: Vec<syn::LitStr> = data.variants.into_iter()
+        .map(|v| v.ident)
+        .map(util::to_string_literal)
+        .collect();
+
+    Ok(quote::quote! {
+        impl #ident {
+            const NAME: &str = #enum_name;
+            const VARIANTS: &[&str] = &[#(#variant_names),*];
+        }
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
