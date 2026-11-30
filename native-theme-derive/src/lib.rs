@@ -108,7 +108,7 @@ fn derive_inner(input: DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
 
     #[cfg(feature = "type-info")]
     {
-        let type_info = gen_typeinfo::gen_struct_typeinfo(opt_name, &resolved_name, &fields, &doc_attrs)?;
+        let type_info = gen_typeinfo::gen_struct_typeinfo(opt_name, Some(&resolved_name), &fields, &doc_attrs)?;
 
         Ok(quote::quote! {
             #structs
@@ -292,6 +292,32 @@ fn derive_fields_inner(input: DeriveInput) -> syn::Result<proc_macro2::TokenStre
 }
 
 #[cfg(feature = "type-info")]
+#[proc_macro_derive(TypeInfo, attributes(theme_layer))]
+pub fn derive_type_info(input: TokenStream) -> TokenStream {
+    let input = parse_macro_input!(input as DeriveInput);
+
+    match derive_type_info_inner(input) {
+        Ok(tokens) => tokens.into(),
+        Err(err) => err.to_compile_error().into(),
+    }
+}
+
+#[cfg(feature = "type-info")]
+fn derive_type_info_inner(input: DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
+    let ident = input.ident;
+    let syn::Data::Struct(data) = input.data else {
+        return Err(syn::Error::new_spanned(&ident, "TypeInfo can only be derived on structs"));
+    };
+    let type_docs: Vec<syn::Attribute> = input.attrs.iter()
+        .filter(|attr| attr.path().is_ident("doc"))
+        .cloned()
+        .collect();
+    let fields = parse::parse_fields(&data.fields)?;
+
+    gen_typeinfo::gen_struct_typeinfo(&ident, None, &fields, &type_docs)
+}
+
+#[cfg(feature = "type-info")]
 #[proc_macro_derive(EnumInfo, attributes(theme_layer))]
 pub fn derive_enum_info(input: TokenStream) -> TokenStream {
     let input = parse_macro_input!(input as DeriveInput);
@@ -351,7 +377,7 @@ fn derive_enum_info_inner(input: DeriveInput) -> syn::Result<proc_macro2::TokenS
             pub const DOCS: &[&str] = &[#(#enum_docs),*];
             /// This type's variant-names as strings, used for downstream type serialization
             pub const VARIANTS: &[&str] = &[#(#variant_names),*];
-            /// This type's variants' docs, used for downstream type serialization
+            /// This type's variants' docs as slices of strings, used for downstream type serialization
             pub const VARIANT_DOCS: &[&[&str]] = &[#(&[#(#variant_docs),*]),*];
         }
     })

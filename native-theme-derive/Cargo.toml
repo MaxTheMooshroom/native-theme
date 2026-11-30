@@ -11,6 +11,7 @@ keywords = ["theme", "derive", "proc-macro", "gui", "widget"]
 categories = ["gui", "development-tools::procedural-macro-helpers"]
 
 [features]
+default = ["type-info"]
 type-info = []
 
 [lib]
