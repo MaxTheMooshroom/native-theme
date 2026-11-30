@@ -41,6 +41,8 @@ pub(crate) struct FieldMeta {
     pub min_max_pair: Option<Ident>,
     pub inherit_from: Option<InheritFrom>,
     pub doc_attrs: Vec<Attribute>,
+    #[cfg(feature = "type-info")]
+    pub public: bool,
 }
 
 /// A uniform inheritance source from `#[theme(inherit_from = "defaults.X")]`.
@@ -438,6 +440,9 @@ fn parse_one_field(field: &Field) -> Result<FieldMeta> {
         (None, false) => category.unwrap_or(FieldCategory::Option),
     };
 
+    #[cfg(feature = "type-info")]
+    let public = matches!(field.vis, syn::Visibility::Public(_));
+
     Ok(FieldMeta {
         ident,
         ty,
@@ -447,6 +452,8 @@ fn parse_one_field(field: &Field) -> Result<FieldMeta> {
         min_max_pair,
         inherit_from,
         doc_attrs,
+        #[cfg(feature = "type-info")]
+        public,
     })
 }
 

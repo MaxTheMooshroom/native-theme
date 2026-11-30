@@ -14,6 +14,7 @@ pub(crate) fn gen_struct_typeinfo(
     fields: &[FieldMeta],
     doc_attrs: &[syn::Attribute],
 ) -> Result<TokenStream> {
+    let fields: Vec<&FieldMeta> = fields.iter().filter(|f| f.public).collect();
     let type_docs: Punctuated<LitStr, Token![,]> = doc_attrs.iter()
         .map(doc_attr_to_string_literal)
         .collect::<Result<_>>()?;
@@ -26,10 +27,10 @@ pub(crate) fn gen_struct_typeinfo(
 
     match resolved_name {
         Some(resolved_name) => {
-            Ok(gen_resolved_type_info(opt_name, resolved_name, type_docs, fields, field_types, field_docs))
+            Ok(gen_resolved_type_info(opt_name, resolved_name, type_docs, &fields, field_types, field_docs))
         },
         None => {
-            Ok(gen_generic_type_info(opt_name, type_docs, fields, field_types, field_docs))
+            Ok(gen_generic_type_info(opt_name, type_docs, &fields, field_types, field_docs))
         }
     }
 }
@@ -38,7 +39,7 @@ fn gen_resolved_type_info(
     opt_name: &Ident,
     resolved_name: &Ident,
     type_docs: Punctuated<LitStr, Token![,]>,
-    fields: &[FieldMeta],
+    fields: &[&FieldMeta],
     field_types: Punctuated<LitStr, Token![,]>,
     field_docs: Vec<Punctuated<LitStr, Token![,]>>,
 ) -> TokenStream {
@@ -76,14 +77,14 @@ fn gen_resolved_type_info(
 fn gen_generic_type_info(
     opt_name: &Ident,
     type_docs: Punctuated<LitStr, Token![,]>,
-    fields: &[FieldMeta],
+    fields: &[&FieldMeta],
     field_types: Punctuated<LitStr, Token![,]>,
     field_docs: Vec<Punctuated<LitStr, Token![,]>>,
 ) -> TokenStream {
     let name_str: LitStr = token_to_string_literal(opt_name);
-    let field_names: Punctuated<Ident, Token![,]> = fields.iter()
+    let field_names: Punctuated<LitStr, Token![,]> = fields.iter()
         .map(|f| &f.ident)
-        .cloned()
+        .map(token_to_string_literal)
         .collect();
     quote!{
         impl #opt_name {
@@ -103,9 +104,8 @@ fn gen_generic_type_info(
 
 /// Generate resolved struct fields as strings: option -> `"T"`, soft_option -> `"Option<T>"`,
 /// nested/border -> "<resolved type>".
-fn gen_resolved_fields(fields: &[FieldMeta]) -> Punctuated<LitStr, Token![,]> {
-    fields
-        .iter()
+fn gen_resolved_fields(fields: &[&FieldMeta]) -> Punctuated<LitStr, Token![,]> {
+    fields.iter()
         .map(|f| {
             match &f.category {
                 FieldCategory::Option => {
