@@ -55,6 +55,7 @@ pub fn intern_font_family(family: &str) -> Arc<str> {
 
 /// Font style: upright, italic, or oblique.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::EnumInfo))]
 #[serde(rename_all = "lowercase")]
 pub enum FontStyle {
     /// Normal upright text.

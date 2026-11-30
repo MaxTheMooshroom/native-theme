@@ -11,6 +11,7 @@ use serde::{Deserialize, Serialize};
 /// rises into place (`docs/platform-facts.md` §2.22, `entrance`). It names
 /// the motion only; its durations and curves are the toolkit's.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::EnumInfo))]
 pub enum DialogEntranceStyle {
     /// Fades in while scaling up to its full size -- Windows, GNOME, Material.
     #[serde(rename = "scale_fade")]

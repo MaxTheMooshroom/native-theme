@@ -435,6 +435,7 @@ impl TryFrom<RawRgbaData> for RgbaData {
 /// assert_eq!(IconSet::from_name("unknown"), None);
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::EnumInfo))]
 #[serde(rename_all = "kebab-case")]
 #[non_exhaustive]
 pub enum IconSet {

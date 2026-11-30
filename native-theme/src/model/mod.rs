@@ -15,6 +15,7 @@
 /// assert!(mode.is_dark());
 /// ```
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::EnumInfo))]
 #[non_exhaustive]
 pub enum ColorMode {
     /// Light appearance.

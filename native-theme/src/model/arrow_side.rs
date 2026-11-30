@@ -11,6 +11,7 @@ use serde::{Deserialize, Serialize};
 /// (`docs/platform-facts.md` §2.27, `arrow_side`). Leading and trailing are
 /// the reading direction's: left and right in a left-to-right layout.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::EnumInfo))]
 pub enum ArrowSide {
     /// Before the title, at the row's start -- KDE, macOS.
     #[serde(rename = "leading")]
