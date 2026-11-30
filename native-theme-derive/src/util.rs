@@ -1,7 +1,6 @@
 // Helpers shared by the generators.
 
-use quote::ToTokens;
-use syn::{Ident, LitStr, Type};
+use syn::{Ident, Type};
 
 /// The name a widget struct registers under: its name without a trailing
 /// "Theme", in snake_case (`ButtonTheme` -> `"button"`,
@@ -42,8 +41,24 @@ pub(crate) fn is_type(ty: &Type, name: &str) -> bool {
     false
 }
 
-/// Convert a token into a string literal
+/// Convert a token into a [`syn::LitStr`].
 #[cfg(feature = "type-info")]
-pub(crate) fn to_string_literal(field: impl ToTokens) -> LitStr {
-    LitStr::new(&field.to_token_stream().to_string(), proc_macro2::Span::call_site())
+pub(crate) fn token_to_string_literal(field: &impl quote::ToTokens) -> syn::LitStr {
+    syn::LitStr::new(&field.to_token_stream().to_string(), proc_macro2::Span::call_site())
+}
+
+/// Convert a [`syn::Attribute`] into a [`syn::LitStr`].
+#[cfg(feature = "type-info")]
+pub(crate) fn doc_attr_to_string_literal(attr: &syn::Attribute) -> syn::Result<syn::LitStr> {
+    use syn::{Expr, ExprLit, Lit, Meta, MetaNameValue};
+    use syn::spanned::Spanned;
+
+    let Meta::NameValue(MetaNameValue{ value: Expr::Lit(ExprLit{ lit: Lit::Str(lit), .. }), .. }) = &attr.meta else {
+        return Err(syn::Error::new(
+            attr.span(),
+            "Unknown doc attribute format",
+        ));
+    };
+    
+    Ok(lit.clone())
 }

@@ -108,7 +108,7 @@ fn derive_inner(input: DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
 
     #[cfg(feature = "type-info")]
     {
-        let type_info = gen_typeinfo::gen_struct_typeinfo(opt_name, &resolved_name, &fields);
+        let type_info = gen_typeinfo::gen_struct_typeinfo(opt_name, &resolved_name, &fields, &doc_attrs)?;
 
         Ok(quote::quote! {
             #structs
@@ -304,6 +304,8 @@ pub fn derive_enum_info(input: TokenStream) -> TokenStream {
 
 #[cfg(feature = "type-info")]
 fn derive_enum_info_inner(input: DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
+    fn is_doc_attr(attr: &&syn::Attribute) -> bool { attr.path().is_ident("doc") }
+
     let ident = input.ident;
     let syn::Data::Enum(data) = input.data else {
         return Err(syn::Error::new_spanned(
@@ -311,7 +313,11 @@ fn derive_enum_info_inner(input: DeriveInput) -> syn::Result<proc_macro2::TokenS
             "EnumInfo can only be derived on enums",
         ));
     };
-    let enum_name = util::to_string_literal(&ident);
+    let enum_name = util::token_to_string_literal(&ident);
+    let enum_docs: Vec<syn::LitStr> = input.attrs.iter()
+        .filter(is_doc_attr)
+        .map(crate::util::doc_attr_to_string_literal)
+        .collect::<syn::Result<_>>()?;
     
     let None = data.variants.iter()
         .filter(|v| !v.fields.is_empty())
@@ -322,15 +328,31 @@ fn derive_enum_info_inner(input: DeriveInput) -> syn::Result<proc_macro2::TokenS
             ))
         };
 
-    let variant_names: Vec<syn::LitStr> = data.variants.into_iter()
-        .map(|v| v.ident)
-        .map(util::to_string_literal)
+    let variant_names: Vec<syn::LitStr> = data.variants.iter()
+        .map(|v| &v.ident)
+        .map(util::token_to_string_literal)
         .collect();
+
+    let variant_docs: Vec<Vec<syn::LitStr>> = data.variants.into_iter()
+        .map(|v| v.attrs)
+        .map(
+            |vattrs| vattrs.iter()
+                .filter(is_doc_attr)
+                .map(crate::util::doc_attr_to_string_literal)
+                .collect::<syn::Result<Vec<_>>>()
+        )
+        .collect::<syn::Result<_>>()?;
 
     Ok(quote::quote! {
         impl #ident {
-            const NAME: &str = #enum_name;
-            const VARIANTS: &[&str] = &[#(#variant_names),*];
+            /// This type's name as a string, used for downstream type serialization
+            pub const NAME: &str = #enum_name;
+            /// This type's doc attributes as a slice of strings, used for downstream type serialization
+            pub const DOCS: &[&str] = &[#(#enum_docs),*];
+            /// This type's variant-names as strings, used for downstream type serialization
+            pub const VARIANTS: &[&str] = &[#(#variant_names),*];
+            /// This type's variants' docs, used for downstream type serialization
+            pub const VARIANT_DOCS: &[&[&str]] = &[#(&[#(#variant_docs),*]),*];
         }
     })
 }
