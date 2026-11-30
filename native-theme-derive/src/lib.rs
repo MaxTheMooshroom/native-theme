@@ -21,6 +21,8 @@ mod gen_inherit;
 mod gen_merge;
 mod gen_ranges;
 mod gen_structs;
+#[cfg(feature = "type-info")]
+mod gen_typeinfo;
 mod gen_validate;
 mod parse;
 mod util;
@@ -104,16 +106,36 @@ fn derive_inner(input: DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
     let font_inherit = gen_inherit::gen_font_inherit(opt_name, &inherit_meta, &layer);
     let inventory = gen_inventory_submit(opt_name, &layer);
 
-    Ok(quote::quote! {
-        #structs
-        #merge
-        #validate
-        #ranges
-        #inherit
-        #border_inherit
-        #font_inherit
-        #inventory
-    })
+    #[cfg(feature = "type-info")]
+    {
+        let type_info = gen_typeinfo::gen_typeinfo(opt_name, &resolved_name, &fields);
+
+        Ok(quote::quote! {
+            #structs
+            #merge
+            #validate
+            #ranges
+            #inherit
+            #border_inherit
+            #font_inherit
+            #inventory
+            #type_info
+        })
+    }
+
+    #[cfg(not(feature = "type-info"))]
+    {
+        Ok(quote::quote! {
+            #structs
+            #merge
+            #validate
+            #ranges
+            #inherit
+            #border_inherit
+            #font_inherit
+            #inventory
+        })
+    }
 }
 
 /// Generate `inventory::submit!` call for widget registry.

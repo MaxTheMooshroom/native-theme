@@ -64,6 +64,8 @@ system-icons = [
     "dep:windows",
     "material-icons",
 ]
+# Include types' names and field types as strings in generated `Resolved*` structs
+type-info = ["native-theme-derive/type-info"]
 
 [dependencies]
 arc-swap = "1.9.2"
