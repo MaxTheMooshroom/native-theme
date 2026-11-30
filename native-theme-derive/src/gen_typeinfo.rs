@@ -92,7 +92,7 @@ fn gen_generic_type_info(
             /// This type's doc attributes as a slice of strings, used for downstream type serialization
             pub const DOCS: &[&str] = &[#type_docs];
             /// This type's field-names as strings, used for downstream type serialization
-            pub const FIELD_TYPES: &[&str] = &[#field_names];
+            pub const FIELD_NAMES: &[&str] = &[#field_names];
             /// This type's field-types as strings, used for downstream type serialization
             pub const FIELD_TYPES: &[&str; #opt_name::FIELD_NAMES.len()] = &[#field_types];
             /// This type's fields' docs as slices of strings, used for downstream type serialization
