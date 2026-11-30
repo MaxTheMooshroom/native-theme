@@ -108,7 +108,7 @@ fn derive_inner(input: DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
 
     #[cfg(feature = "type-info")]
     {
-        let type_info = gen_typeinfo::gen_typeinfo(opt_name, &resolved_name, &fields);
+        let type_info = gen_typeinfo::gen_struct_typeinfo(opt_name, &resolved_name, &fields);
 
         Ok(quote::quote! {
             #structs

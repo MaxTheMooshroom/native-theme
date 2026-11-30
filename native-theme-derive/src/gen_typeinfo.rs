@@ -1,3 +1,4 @@
+// Generation of the NAME, FIELD_NAMES, and FIELD_TYPES consts.
 
 use proc_macro2::TokenStream;
 use quote::{ToTokens, quote};
@@ -6,7 +7,7 @@ use syn::{Ident, LitStr};
 use crate::parse::{FieldCategory, FieldMeta};
 use crate::util::option_inner;
 
-pub(crate) fn gen_typeinfo(
+pub(crate) fn gen_struct_typeinfo(
     opt_name: &Ident,
     resolved_name: &Ident,
     fields: &[FieldMeta],
@@ -32,15 +33,15 @@ pub(crate) fn gen_typeinfo(
             /// This type's field-names as strings, used for downstream type serialization
             pub const FIELD_NAMES: &[&str] = #opt_name::FIELD_NAMES;
             /// This type's field-types as strings, used for downstream type serialization
-            pub const FIELD_TYPES: &[&str; #resolved_name::FIELD_NAMES.len()] = &[#resolved_field_types];
+            pub const FIELD_TYPES: &[&str; #resolved_name::FIELD_NAMES.len()] = &[#(#resolved_field_types),*];
         }
     }
 }
 
 /// Generate resolved struct fields as strings: option -> `"T"`, soft_option -> `"Option<T>"`,
 /// nested/border -> "<resolved type>".
-fn gen_resolved_fields(fields: &[FieldMeta]) -> TokenStream {
-    let field_tokens: Vec<LitStr> = fields
+fn gen_resolved_fields(fields: &[FieldMeta]) -> Vec<LitStr> {
+    fields
         .iter()
         .map(|f| {
             match &f.category {
@@ -58,9 +59,7 @@ fn gen_resolved_fields(fields: &[FieldMeta]) -> TokenStream {
                 }
             }
         })
-        .collect();
-
-    quote! { #(#field_tokens),* }
+        .collect()
 }
 
 /// Convert a token into a string literal token
