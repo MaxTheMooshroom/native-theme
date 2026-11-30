@@ -7,6 +7,8 @@ members = [
     "connectors/native-theme-iced",
     "connectors/native-theme-egui",
     "connectors/native-theme-egui-widgets",
+    "connectors/native-theme-slint",
+    "connectors/native-theme-slint-components",
     "tools/os-probe",
     "tools/test-fixtures",
     "tools/showcase-support",

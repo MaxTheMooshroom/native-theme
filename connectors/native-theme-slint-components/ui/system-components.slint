@@ -1,0 +1,24 @@
+import { VerticalBox, HorizontalBox } from "std-widgets.slint";
+
+export component ThemedWidget {}
+
+export component TitleBar inherits ThemedWidget {}
+
+export component SystemWindow inherits Window {
+    no-frame: true;
+
+    // in-out property <ThemePreset> theme-preset <=> system-theme.preset;
+
+    // pure function get() -> ResolvedTheme {
+    //     return system-theme.mode == ColorMode.dark ? system-theme.dark : system-theme.light;
+    // }
+
+    // system-theme := SystemTheme {}
+
+    VerticalBox {
+        TitleBar {
+            // theme: get();
+        }
+        
+    }
+}
