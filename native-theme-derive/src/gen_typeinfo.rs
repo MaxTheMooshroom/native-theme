@@ -28,7 +28,7 @@ enum GenItemInfo {
 
 #[derive(Clone)]
 pub(crate) struct GenTypeInfo {
-    name: LitStr,
+    name: Ident,
     docs: Punctuated<LitStr, Token![,]>,
     items: Punctuated<GenItemInfo, Token![,]>,
     attrs: Punctuated<LitStr, Token![,]>,
@@ -67,7 +67,7 @@ impl ToTokens for GenItemInfo {
 
 impl GenTypeInfo {
     pub(crate) fn from_resolved(resolved_name: &Ident, docs: &[Attribute], attrs: &[Attribute], fields: &[FieldMeta]) -> Result<Self> {
-        let name = token_to_string_literal(resolved_name);
+        let name = resolved_name.clone();
         
         let docs: Punctuated<LitStr, Token![,]> = docs.iter()
             .map(doc_attr_to_string_literal)
@@ -89,13 +89,19 @@ impl GenTypeInfo {
 impl ToTokens for GenTypeInfo {
     fn to_tokens(&self, tokens: &mut TokenStream) {
         let Self { name, docs, items, attrs, } = self;
+        let name_str = token_to_string_literal(name);
         tokens.extend(quote!{
             inventory::submit!(crate::typeinfo::TypeInfo {
-                name: #name,
+                name: #name_str,
                 docs: &[#docs],
                 items: &[#items],
                 attributes: &[#attrs],
             });
+
+            impl #name {
+                #[doc(hidden)]
+                const _TYPE_INFO_MARKER: () = ();
+            }
         });
     }
 }
@@ -206,7 +212,7 @@ impl TryFrom<&DeriveInput> for GenTypeInfo {
             .map(doc_attr_to_string_literal)
             .collect::<Result<_>>()?;
 
-        let name = token_to_string_literal(&ident);
+        let name = ident.clone();
         let attrs: Punctuated<LitStr, Token![,]> = attrs.iter()
             .filter(|a| !a.meta.path().is_ident("doc"))
             .map(token_to_string_literal)
