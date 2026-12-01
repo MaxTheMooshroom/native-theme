@@ -42,6 +42,8 @@ pub(crate) struct FieldMeta {
     pub inherit_from: Option<InheritFrom>,
     pub doc_attrs: Vec<Attribute>,
     #[cfg(feature = "type-info")]
+    pub attrs: Vec<Attribute>,
+    #[cfg(feature = "type-info")]
     pub public: bool,
 }
 
@@ -284,12 +286,17 @@ fn parse_one_field(field: &Field) -> Result<FieldMeta> {
     let mut inherit_from: Option<InheritFrom> = None;
     let mut resolved_ty: Option<Type> = None;
     let mut doc_attrs = Vec::new();
+    #[cfg(feature = "type-info")]
+    let mut attrs = Vec::new();
 
     for attr in &field.attrs {
         // Collect doc comments
         if attr.path().is_ident("doc") {
             doc_attrs.push(attr.clone());
             continue;
+        } else {
+            #[cfg(feature = "type-info")]
+            attrs.push(attr.clone());
         }
 
         // Extract serde rename. Tolerate any other serde sub-attributes
@@ -452,6 +459,8 @@ fn parse_one_field(field: &Field) -> Result<FieldMeta> {
         min_max_pair,
         inherit_from,
         doc_attrs,
+        #[cfg(feature = "type-info")]
+        attrs,
         #[cfg(feature = "type-info")]
         public,
     })

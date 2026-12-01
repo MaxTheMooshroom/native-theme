@@ -108,7 +108,8 @@ fn derive_inner(input: DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
 
     #[cfg(feature = "type-info")]
     {
-        let type_info = gen_typeinfo::gen_struct_typeinfo_resolved(opt_name, &resolved_name, &fields, &doc_attrs)?;
+        let type_info: gen_typeinfo::GenTypeInfo =
+            gen_typeinfo::GenTypeInfo::from_resolved(&resolved_name, &doc_attrs, &input.attrs, &fields)?;
 
         Ok(quote::quote! {
             #structs
@@ -122,20 +123,18 @@ fn derive_inner(input: DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
             #type_info
         })
     }
-
+    
     #[cfg(not(feature = "type-info"))]
-    {
-        Ok(quote::quote! {
-            #structs
-            #merge
-            #validate
-            #ranges
-            #inherit
-            #border_inherit
-            #font_inherit
-            #inventory
-        })
-    }
+    Ok(quote::quote! {
+        #structs
+        #merge
+        #validate
+        #ranges
+        #inherit
+        #border_inherit
+        #font_inherit
+        #inventory
+    })
 }
 
 /// Generate `inventory::submit!` call for widget registry.
@@ -296,91 +295,10 @@ fn derive_fields_inner(input: DeriveInput) -> syn::Result<proc_macro2::TokenStre
 pub fn derive_type_info(input: TokenStream) -> TokenStream {
     let input = parse_macro_input!(input as DeriveInput);
 
-    match derive_type_info_inner(input) {
-        Ok(tokens) => tokens.into(),
-        Err(err) => err.to_compile_error().into(),
-    }
-}
-
-#[cfg(feature = "type-info")]
-fn derive_type_info_inner(input: DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
-    let ident = input.ident;
-    let syn::Data::Struct(data) = input.data else {
-        return Err(syn::Error::new_spanned(&ident, "TypeInfo can only be derived on structs"));
-    };
-    let type_docs: Vec<syn::Attribute> = input.attrs.iter()
-        .filter(|attr| attr.path().is_ident("doc"))
-        .cloned()
-        .collect();
-    let fields = parse::parse_fields(&data.fields)?;
-
-    gen_typeinfo::gen_struct_typeinfo(&ident, &fields, &type_docs)
-}
-
-#[cfg(feature = "type-info")]
-#[proc_macro_derive(EnumInfo, attributes(theme_layer))]
-pub fn derive_enum_info(input: TokenStream) -> TokenStream {
-    let input = parse_macro_input!(input as DeriveInput);
-
-    match derive_enum_info_inner(input) {
-        Ok(tokens) => tokens.into(),
-        Err(err) => err.to_compile_error().into(),
-    }
-}
-
-#[cfg(feature = "type-info")]
-fn derive_enum_info_inner(input: DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
-    fn is_doc_attr(attr: &&syn::Attribute) -> bool { attr.path().is_ident("doc") }
-
-    let ident = input.ident;
-    let syn::Data::Enum(data) = input.data else {
-        return Err(syn::Error::new_spanned(
-            &ident,
-            "EnumInfo can only be derived on enums",
-        ));
-    };
-    let enum_name = util::token_to_string_literal(&ident);
-    let enum_docs: Vec<syn::LitStr> = input.attrs.iter()
-        .filter(is_doc_attr)
-        .map(crate::util::doc_attr_to_string_literal)
-        .collect::<syn::Result<_>>()?;
-    
-    let None = data.variants.iter()
-        .filter(|v| !v.fields.is_empty())
-        .next() else {
-            return Err(syn::Error::new_spanned(
-                &ident,
-                "EnumInfo can only be derived on enums that only have unit variants",
-            ))
-        };
-
-    let variant_names: Vec<syn::LitStr> = data.variants.iter()
-        .map(|v| &v.ident)
-        .map(util::token_to_string_literal)
-        .collect();
-
-    let variant_docs: Vec<Vec<syn::LitStr>> = data.variants.into_iter()
-        .map(|v| v.attrs)
-        .map(
-            |vattrs| vattrs.iter()
-                .filter(is_doc_attr)
-                .map(crate::util::doc_attr_to_string_literal)
-                .collect::<syn::Result<Vec<_>>>()
-        )
-        .collect::<syn::Result<_>>()?;
-
-    Ok(quote::quote! {
-        impl #ident {
-            /// This type's name as a string, used for downstream type serialization
-            pub const NAME: &str = #enum_name;
-            /// This type's doc attributes as a slice of strings, used for downstream type serialization
-            pub const DOCS: &[&str] = &[#(#enum_docs),*];
-            /// This type's variant-names as strings, used for downstream type serialization
-            pub const VARIANTS: &[&str] = &[#(#variant_names),*];
-            /// This type's variants' docs as slices of strings, used for downstream type serialization
-            pub const VARIANT_DOCS: &[&[&str]] = &[#(&[#(#variant_docs),*]),*];
-        }
-    })
+    gen_typeinfo::GenTypeInfo::try_from(&input)
+        .map(quote::ToTokens::into_token_stream)
+        .unwrap_or_else(syn::Error::into_compile_error)
+        .into()
 }
 
 #[cfg(test)]

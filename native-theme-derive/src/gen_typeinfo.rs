@@ -1,116 +1,217 @@
 // Generation of the NAME, FIELD_NAMES, and FIELD_TYPES consts.
 
 use proc_macro2::TokenStream;
-use quote::quote;
-use syn::{Ident, LitStr, Result, Token};
+use quote::{ToTokens, quote};
+use syn::{
+    Attribute, Data, DataEnum, DataStruct, DeriveInput, Error, Field, Fields, FieldsNamed, Ident, LitStr, Result, Token, Type, Variant, Visibility,
+};
 use syn::punctuated::Punctuated;
 
-use crate::parse::{FieldCategory, FieldMeta};
-use crate::util::{option_inner, token_to_string_literal, doc_attr_to_string_literal};
+use crate::parse::FieldMeta;
+use crate::util::{token_to_string_literal, doc_attr_to_string_literal};
 
-pub(crate) fn gen_struct_typeinfo(
-    opt_name: &Ident,
-    fields: &[FieldMeta],
-    doc_attrs: &[syn::Attribute],
-) -> Result<TokenStream> {
-    let fields: Vec<&FieldMeta> = fields.iter().filter(|f| f.public).collect();
-    let type_docs: Punctuated<LitStr, Token![,]> = doc_attrs.iter()
-        .map(doc_attr_to_string_literal)
-        .collect::<Result<_>>()?;
-    let field_type: Vec<LitStr> = fields.iter()
-        .map(|f| token_to_string_literal(&f.ty))
-        .collect();
-    let field_docs: Vec<Punctuated<LitStr, Token![,]>> = fields.iter()
-        .map(|f| f.doc_attrs.iter().map(doc_attr_to_string_literal).collect())
-        .collect::<Result<_>>()?;
-
-    let name_str: LitStr = token_to_string_literal(opt_name);
-    let field_name: Vec<LitStr> = fields.iter()
-        .map(|f| &f.ident)
-        .map(token_to_string_literal)
-        .collect();
-
-    Ok(quote!{
-        inventory::submit!(crate::typeinfo::TypeInfo {
-            name: #name_str,
-            docs: &[#type_docs],
-            items: &[#(
-                crate::typeinfo::TypeInfoItem::StructField {
-                    field_name: #field_name,
-                    field_type: #field_type,
-                    field_docs: &[#field_docs],
-                    // not yet implemented
-                    field_attributes: &[],
-                }
-            ),*],
-            // not yet implemented
-            attributes: &[],
-        });
-    })
+#[derive(Clone)]
+enum GenItemInfo {
+    EnumVariant {
+        name: LitStr,
+        docs: Punctuated<LitStr, Token![,]>,
+        attrs: Punctuated<LitStr, Token![,]>,
+    },
+    StructField {
+        public: bool,
+        name: LitStr,
+        ty: Type,
+        docs: Punctuated<LitStr, Token![,]>,
+        attrs: Punctuated<LitStr, Token![,]>,
+    },
 }
 
-pub(crate) fn gen_struct_typeinfo_resolved(
-    opt_name: &Ident,
-    resolved_name: &Ident,
-    fields: &[FieldMeta],
-    doc_attrs: &[syn::Attribute],
-) -> Result<TokenStream> {
-    let ref_typeinfo = gen_struct_typeinfo(opt_name, fields, doc_attrs)?;
-
-    let fields: Vec<&FieldMeta> = fields.iter().filter(|f| f.public).collect();
-    let type_docs: Punctuated<LitStr, Token![,]> = doc_attrs.iter()
-        .map(doc_attr_to_string_literal)
-        .collect::<Result<_>>()?;
-    let field_docs: Vec<Punctuated<LitStr, Token![,]>> = fields.iter()
-        .map(|f| f.doc_attrs.iter().map(doc_attr_to_string_literal).collect())
-        .collect::<Result<_>>()?;
-
-    let resolved_field_type: Vec<LitStr> = gen_resolved_fields(&fields);
-    let resolved_name_str: LitStr = token_to_string_literal(resolved_name);
-    let field_name: Vec<LitStr> = fields.iter()
-        .map(|f| &f.ident)
-        .map(token_to_string_literal)
-        .collect();
-
-    Ok(quote!{
-        #ref_typeinfo
-        inventory::submit!(crate::typeinfo::TypeInfo {
-            name: #resolved_name_str,
-            docs: &[#type_docs],
-            items: &[#(
-                crate::typeinfo::TypeInfoItem::StructField {
-                    field_name: #field_name,
-                    field_type: #resolved_field_type,
-                    field_docs: &[#field_docs],
-                    // not yet implemented
-                    field_attributes: &[],
-                }
-            ),*],
-            // not yet implemented
-            attributes: &[],
-        });
-    })
+#[derive(Clone)]
+pub(crate) struct GenTypeInfo {
+    name: LitStr,
+    docs: Punctuated<LitStr, Token![,]>,
+    items: Punctuated<GenItemInfo, Token![,]>,
+    attrs: Punctuated<LitStr, Token![,]>,
 }
 
-/// Generate resolved struct fields as strings: option -> `"T"`, soft_option -> `"Option<T>"`,
-/// nested/border -> "<resolved type>".
-fn gen_resolved_fields(fields: &[&FieldMeta]) -> Vec<LitStr> {
-    fields.iter()
-        .map(|f| {
-            match &f.category {
-                FieldCategory::Option => {
-                    // Extract inner type from Option<T>
-                    token_to_string_literal(&option_inner(&f.ty))
+impl GenItemInfo {
+    fn is_public(&self) -> bool {
+        matches!(self, GenItemInfo::StructField { public, .. } if *public)
+    }
+}
+
+impl ToTokens for GenItemInfo {
+    fn to_tokens(&self, tokens: &mut TokenStream) {
+        match self {
+            GenItemInfo::StructField { public: _, name, ty, docs, attrs } => {
+                let ty = token_to_string_literal(ty);
+                tokens.extend(quote!{
+                    crate::typeinfo::TypeInfoItem::StructField {
+                        field_name: #name,
+                        field_type: #ty,
+                        field_docs: &[#docs],
+                        field_attributes: &[#attrs],
+                    }
+                })
+            },
+            GenItemInfo::EnumVariant { name, docs, attrs } => tokens.extend(quote!{
+                crate::typeinfo::TypeInfoItem::EnumVariant {
+                    variant_name: #name,
+                    variant_docs: &[#docs],
+                    variant_attributes: &[#attrs],
                 }
-                FieldCategory::SoftOption => {
-                    // Keep as Option<T> -- extract inner and re-wrap
-                    let inner = option_inner(&f.ty);
-                    token_to_string_literal(&quote! { Option<#inner> })
-                }
-                FieldCategory::Nested { resolved_ty } => {
-                    token_to_string_literal(resolved_ty)
-                }
-            }
-        })
-        .collect()
+            }),
+        }
+    }
+}
+
+impl GenTypeInfo {
+    pub(crate) fn from_resolved(resolved_name: &Ident, docs: &[Attribute], attrs: &[Attribute], fields: &[FieldMeta]) -> Result<Self> {
+        let name = token_to_string_literal(resolved_name);
+        
+        let docs: Punctuated<LitStr, Token![,]> = docs.iter()
+            .map(doc_attr_to_string_literal)
+            .collect::<Result<_>>()?;
+
+        let items: Punctuated<GenItemInfo, Token![,]> = fields.iter()
+            .map(<GenItemInfo as TryFrom<&FieldMeta>>::try_from)
+            .collect::<Result<_>>()?;
+
+        let attrs: Punctuated<LitStr, Token![,]> = attrs.iter()
+            .filter(|a| !a.meta.path().is_ident("doc"))
+            .map(token_to_string_literal)
+            .collect();
+
+        Ok(Self { name, docs, items, attrs })
+    }
+}
+
+impl ToTokens for GenTypeInfo {
+    fn to_tokens(&self, tokens: &mut TokenStream) {
+        let Self { name, docs, items, attrs, } = self;
+        tokens.extend(quote!{
+            inventory::submit!(crate::typeinfo::TypeInfo {
+                name: #name,
+                docs: &[#docs],
+                items: &[#items],
+                attributes: &[#attrs],
+            });
+        });
+    }
+}
+
+impl TryFrom<&Variant> for GenItemInfo {
+    type Error = Error;
+
+    fn try_from(Variant{ attrs, ident, fields, discriminant }: &Variant) -> Result<Self> {
+        let Fields::Unit = fields else {
+            return Err(Error::new_spanned(&ident, "TypeInfo can only be derived on enums that only have unit variants"));
+        };
+
+        let None = discriminant else {
+            return Err(Error::new_spanned(&ident, "TypeInfo cannot be derived on enums that have explicit discriminants"));
+        };
+        
+        let docs: Punctuated<LitStr, Token![,]> = attrs.iter()
+            .filter(|a| a.meta.path().is_ident("doc"))
+            .map(doc_attr_to_string_literal)
+            .collect::<Result<_>>()?;
+
+        let attrs = attrs.iter()
+            .filter(|a| !a.meta.path().is_ident("doc"))
+            .map(token_to_string_literal)
+            .collect();
+
+        let name = token_to_string_literal(&ident);
+
+        Ok(Self::EnumVariant { name, docs, attrs })
+    }
+}
+
+impl TryFrom<&Field> for GenItemInfo {
+    type Error = Error;
+
+    fn try_from(Field{ attrs, vis, ident, ty, .. }: &Field) -> Result<Self> {
+        let docs: Punctuated<LitStr, Token![,]> = attrs.iter()
+            .filter(|a| a.meta.path().is_ident("doc"))
+            .map(doc_attr_to_string_literal)
+            .collect::<Result<_>>()?;
+
+        let attrs = attrs.iter()
+            .filter(|a| !a.meta.path().is_ident("doc"))
+            .map(token_to_string_literal)
+            .collect();
+
+        let public = matches!(vis, Visibility::Public(_));
+        let name = token_to_string_literal(&ident);
+        let ty = ty.clone();
+
+        Ok(Self::StructField { public, name, ty, docs, attrs })
+    }
+}
+
+impl TryFrom<&FieldMeta> for GenItemInfo {
+    type Error = Error;
+
+    fn try_from(FieldMeta{ ident, ty, public, doc_attrs, attrs, .. }: &FieldMeta) -> Result<Self> {
+        let docs = doc_attrs.iter()
+            .map(doc_attr_to_string_literal)
+            .collect::<Result<_>>()?;
+
+        let name = token_to_string_literal(ident);
+        let public = *public;
+        let ty = ty.clone();
+        let attrs = attrs.iter()
+            .map(token_to_string_literal)
+            .collect();
+
+        Ok(Self::StructField { public, name, ty, docs, attrs })
+    }
+}
+
+impl TryFrom<&DeriveInput> for GenTypeInfo {
+    type Error = Error;
+
+    fn try_from(DeriveInput{ attrs, vis, ident, generics: _, data }: &DeriveInput) -> Result<Self> {
+        let Visibility::Public(..) = vis else {
+            return Err(Error::new_spanned(&ident, "TypeInfo can only be derived on public types"));
+        };
+
+        let items: Punctuated<GenItemInfo, Token![,]> = match data {
+            Data::Enum(DataEnum{ variants, .. }) => {
+                variants.iter()
+                    .map(<GenItemInfo as TryFrom<&Variant>>::try_from)
+                    .collect::<Result<Vec<_>>>()?
+                    .into_iter()
+                    .filter(GenItemInfo::is_public)
+                    .collect()
+            },
+            Data::Struct(DataStruct{ fields, .. }) => {
+                let Fields::Named(FieldsNamed{ named, .. }) = fields else {
+                    return Err(Error::new_spanned(&ident, "TypeInfo cannot be derived on unit or tuple structs"));
+                };
+
+                named.iter()
+                    .map(<GenItemInfo as TryFrom<&Field>>::try_from)
+                    .collect::<Result<Vec<_>>>()?
+                    .into_iter()
+                    .filter(GenItemInfo::is_public)
+                    .collect()
+            },
+            _ => return Err(Error::new_spanned(&ident, "TypeInfo cannot be derived on unions")),
+        };
+
+        let docs: Punctuated<LitStr, Token![,]> = attrs.iter()
+            .filter(|a| a.meta.path().is_ident("doc"))
+            .map(doc_attr_to_string_literal)
+            .collect::<Result<_>>()?;
+
+        let name = token_to_string_literal(&ident);
+        let attrs: Punctuated<LitStr, Token![,]> = attrs.iter()
+            .filter(|a| !a.meta.path().is_ident("doc"))
+            .map(token_to_string_literal)
+            .collect();
+
+        Ok(Self { name, docs, items, attrs })
+    }
 }
