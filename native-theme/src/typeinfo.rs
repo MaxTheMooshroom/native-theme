@@ -5,9 +5,10 @@
 //! using [`inventory`], allowing consumers to enumerate the available type
 //! definitions without requiring an explicit list of types.
 //!
-//! The [`TypeInfo`] registry includes type-level documentation and the
-//! individual (***public***) fields or variants of each type. Included struct
-//! field metadata also includes the original Rust type declaration.
+//! The [`TypeInfo`](crate::typeinfo::TypeInfo) registry includes type-level
+//! documentation and the individual (***public***) fields or variants of
+//! each type. Included struct field metadata also includes the original Rust
+//! type declaration.
 //!
 //! This information is intended to support generating equivalent type
 //! definitions and serialization implementations in other languages, typically
