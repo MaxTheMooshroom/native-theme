@@ -302,6 +302,10 @@ pub mod resolve;
 mod spinners;
 #[cfg(feature = "watch")]
 pub mod watch;
+/// Metadata describing `native-theme` types for downstream
+/// type-serialization and cross-language implementations.
+#[cfg(feature = "type-info")]
+pub mod typeinfo;
 
 pub mod prelude;
 
