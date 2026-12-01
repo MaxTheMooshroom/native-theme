@@ -9,6 +9,7 @@ use serde::{Deserialize, Serialize};
 /// optional to support partial overlays.
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, ThemeFields)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 pub struct IconSizes {
     /// Icon size for toolbar buttons (e.g., 24px).

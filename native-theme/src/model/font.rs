@@ -55,7 +55,7 @@ pub fn intern_font_family(family: &str) -> Arc<str> {
 
 /// Font style: upright, italic, or oblique.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[cfg_attr(feature = "type-info", derive(native_theme_derive::EnumInfo))]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(rename_all = "lowercase")]
 pub enum FontStyle {
     /// Normal upright text.
@@ -147,6 +147,7 @@ impl FontSize {
 /// Normal is the universally-safe default -- no theme ever intends to
 /// leave style undefined in a way that would produce incorrect rendering.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, ThemeFields)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(try_from = "FontSpecRaw", into = "FontSpecRaw")]
 // serde serializes via FontSpecRaw which maps `size: FontSize`
 // to two mutually-exclusive keys (`size_pt` / `size_px`). The ThemeFields
@@ -254,6 +255,7 @@ impl_merge!(FontSpec {
 /// instance is a placeholder sentinel built manually (see
 /// `resolve::validate_helpers::resolved_font_spec_sentinel`).
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 pub struct ResolvedFontSpec {
     /// Font family name.
     pub family: Arc<str>,
@@ -292,6 +294,7 @@ pub struct ResolvedFontSpec {
 /// Used to define typographic roles (caption, heading, etc.) with
 /// consistent sizing and spacing.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, ThemeFields)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(try_from = "TextScaleEntryRaw", into = "TextScaleEntryRaw")]
 // serde proxy through TextScaleEntryRaw maps `size` and
 // `line_height` each to two mutually-exclusive keys. Wire format declared
@@ -370,6 +373,7 @@ impl_merge!(TextScaleEntry {
 /// can override only specific roles.
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, ThemeFields)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 pub struct TextScale {
     /// Caption / small label text.

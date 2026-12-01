@@ -38,6 +38,7 @@ use serde::{Deserialize, Serialize};
 /// assert!(IconRole::ALL.iter().any(|role| role.name() == "action-save"));
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[non_exhaustive]
 pub enum IconRole {
     // Dialog / Alert (6)
@@ -435,7 +436,7 @@ impl TryFrom<RawRgbaData> for RgbaData {
 /// assert_eq!(IconSet::from_name("unknown"), None);
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[cfg_attr(feature = "type-info", derive(native_theme_derive::EnumInfo))]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(rename_all = "kebab-case")]
 #[non_exhaustive]
 pub enum IconSet {

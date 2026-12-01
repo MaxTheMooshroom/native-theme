@@ -12,6 +12,7 @@ use native_theme_derive::{ThemeFields, ThemeWidget};
 /// Window chrome: background, title bar colors, inactive states, geometry.
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize, ThemeWidget)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 #[theme_inherit(border_kind = "full_lg", font = "title_bar_font")]
 pub struct WindowTheme {
@@ -38,6 +39,7 @@ pub struct WindowTheme {
 /// Push button: colors, sizing, spacing, geometry.
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize, ThemeWidget)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 #[theme_inherit(border_kind = "full", font = "font")]
 pub struct ButtonTheme {
@@ -141,6 +143,7 @@ pub struct ButtonTheme {
 /// field but its padding, which is [`TextAreaTheme`]'s.
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize, ThemeWidget)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 #[theme_inherit(border_kind = "full", font = "font")]
 pub struct InputTheme {
@@ -216,6 +219,7 @@ pub struct InputTheme {
 /// placeholder, caret, selection, states and font -- is [`InputTheme`]'s.
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize, ThemeWidget)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 pub struct TextAreaTheme {
     /// Text area border specification. Its padding sides are the multi-line
@@ -316,6 +320,7 @@ pub struct CheckboxTheme {
 /// tools area Breeze paints (docs/platform-facts.md §2.6, §2.13).
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize, ThemeWidget)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 #[theme_layer(border_kind = "none")]
 #[theme_inherit(font = "font")]
@@ -449,6 +454,7 @@ pub struct MenuTheme {
 /// Tooltip popup appearance.
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize, ThemeWidget)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 #[theme_inherit(border_kind = "full", font = "font")]
 pub struct TooltipTheme {
@@ -478,6 +484,7 @@ pub struct TooltipTheme {
 /// Scrollbar colors and geometry.
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize, ThemeWidget)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 pub struct ScrollbarTheme {
     /// Scrollbar track (gutter) color. A transparent track means the platform
@@ -514,6 +521,7 @@ pub struct ScrollbarTheme {
 /// Slider control colors and geometry.
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize, ThemeWidget)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 pub struct SliderTheme {
     /// Filled portion of the slider track.
@@ -585,6 +593,7 @@ pub struct SliderTheme {
 /// Progress bar colors and geometry.
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize, ThemeWidget)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 #[theme_inherit(border_kind = "full")]
 pub struct ProgressBarTheme {
@@ -612,6 +621,7 @@ pub struct ProgressBarTheme {
 /// Tab bar colors and sizing.
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize, ThemeWidget)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 #[theme_layer(border_kind = "none")]
 #[theme_inherit(font = "font")]
@@ -687,6 +697,7 @@ pub struct TabTheme {
 /// Sidebar panel background, selection, and hover colors.
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize, ThemeWidget)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 #[theme_layer(border_kind = "partial")]
 #[theme_inherit(border_kind = "partial", font = "font")]
@@ -724,6 +735,7 @@ pub struct SidebarTheme {
 /// and the ordinary button's style to the others.
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize, ThemeWidget)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 #[theme_inherit(border_kind = "full", font = "font")]
 pub struct ToolbarTheme {
@@ -790,6 +802,7 @@ pub struct ToolbarTheme {
 /// Status bar font and background.
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize, ThemeWidget)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 #[theme_layer(border_kind = "partial")]
 #[theme_inherit(border_kind = "partial", font = "font")]
@@ -810,6 +823,7 @@ pub struct StatusBarTheme {
 /// List and table colors and row geometry.
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize, ThemeWidget)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 #[theme_inherit(border_kind = "full", font = "item_font")]
 #[theme_inherit(font = "header_font")]
@@ -898,6 +912,7 @@ pub struct ListTheme {
 /// Popover / dropdown panel appearance.
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize, ThemeWidget)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 #[theme_inherit(border_kind = "full_lg", font = "font")]
 pub struct PopoverTheme {
@@ -934,6 +949,7 @@ pub struct SplitterTheme {
 /// Separator line color and width.
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize, ThemeWidget)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 pub struct SeparatorTheme {
     /// Separator line color.
@@ -1055,6 +1071,7 @@ pub struct SwitchTheme {
 /// Dialog sizing, spacing, button order, fonts, border, and background.
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize, ThemeWidget)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 #[theme_inherit(border_kind = "full_lg", font = "title_font")]
 #[theme_inherit(font = "body_font")]
@@ -1109,6 +1126,7 @@ pub struct DialogTheme {
 /// Spinner / indeterminate progress indicator.
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize, ThemeWidget)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 pub struct SpinnerTheme {
     /// Spinner arc fill color.
@@ -1133,6 +1151,7 @@ pub struct SpinnerTheme {
 /// disabled).
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize, ThemeWidget)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 #[theme_inherit(border_kind = "full", font = "font")]
 pub struct ComboBoxTheme {
@@ -1202,6 +1221,7 @@ pub struct ComboBoxTheme {
 /// Segmented control colours and sizing (macOS-primary; KDE uses tab bar metrics as proxy).
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize, ThemeWidget)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 #[theme_inherit(border_kind = "full", font = "font")]
 pub struct SegmentedControlTheme {
@@ -1243,6 +1263,7 @@ pub struct SegmentedControlTheme {
 /// Card / container colors and geometry.
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize, ThemeWidget)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 #[theme_layer(border_kind = "none")]
 pub struct CardTheme {
@@ -1259,6 +1280,7 @@ pub struct CardTheme {
 /// Expander / disclosure row: geometry, arrow, and hover colours.
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize, ThemeWidget)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 #[theme_inherit(border_kind = "full", font = "font")]
 pub struct ExpanderTheme {
@@ -1314,6 +1336,7 @@ pub struct ExpanderTheme {
 /// Hyperlink colors and underline setting.
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize, ThemeWidget)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 #[theme_inherit(font = "font")]
 pub struct LinkTheme {
@@ -1352,6 +1375,7 @@ pub struct LinkTheme {
 #[derive(
     Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize, ThemeWidget, ThemeFields,
 )]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 #[theme_layer(skip_inventory)]
 pub struct LayoutTheme {

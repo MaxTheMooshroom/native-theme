@@ -40,6 +40,7 @@ use std::str::FromStr;
 /// ```
 ///
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 pub struct Rgba {
     /// Red component (0-255).
     pub r: u8,

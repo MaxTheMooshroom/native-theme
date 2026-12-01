@@ -33,6 +33,7 @@ use serde::{Deserialize, Serialize};
 /// means "inherit from `ThemeDefaults`".
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, ThemeFields)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 pub struct ThemeDefaults {
     // ---- Base font ----

@@ -17,6 +17,7 @@ use serde::{Deserialize, Serialize};
 /// with only `color` set will only override the color when merged.
 #[serde_with::skip_serializing_none]
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, ThemeFields)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 pub struct DefaultsBorderSpec {
     /// Border color.
@@ -74,6 +75,7 @@ impl_merge!(DefaultsBorderSpec {
 /// field, the overlay winning, so a reader's left side over a preset's
 /// shorthand replaces the left side alone.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, ThemeFields)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(try_from = "WidgetBorderSpecRaw", into = "WidgetBorderSpecRaw")]
 // serde reads and writes this struct through WidgetBorderSpecRaw, which also
 // knows the two shorthand keys. The ThemeFields derive's introspection path
@@ -213,6 +215,7 @@ pub struct ResolvedPadding {
 /// No `Default` derive: It is constructed from a fully
 /// populated unresolved source.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[non_exhaustive]
 pub struct ResolvedDefaultsBorder {
     /// Border color.
@@ -237,6 +240,7 @@ pub struct ResolvedDefaultsBorder {
 /// placeholder sentinel built manually (see
 /// `resolve::validate_helpers::resolved_widget_border_sentinel`).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 pub struct ResolvedWidgetBorder {
     /// Border color.
     pub color: Rgba,

@@ -641,6 +641,7 @@ pub(crate) struct OverlaySource {
 /// comes from the reader + preset + resolve, the inactive variant
 /// comes from the preset + resolve.
 #[derive(Clone, Debug)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 pub struct SystemTheme {
     /// Theme name: the reader's (the KDE colour scheme's, such as
     /// `"BreezeDark"`, or `"GNOME"`, `"macOS"`, `"Windows"`), or the preset's

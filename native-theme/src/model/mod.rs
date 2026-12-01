@@ -15,7 +15,7 @@
 /// assert!(mode.is_dark());
 /// ```
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(feature = "type-info", derive(native_theme_derive::EnumInfo))]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[non_exhaustive]
 pub enum ColorMode {
     /// Light appearance.
@@ -105,6 +105,7 @@ use serde::{Deserialize, Serialize};
 /// assert!(!variant.is_empty());
 /// ```
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[serde(default)]
 pub struct ThemeMode {
     /// Global defaults inherited by all widgets.
@@ -259,6 +260,7 @@ impl_merge!(ThemeMode {
 /// assert_eq!(base.name, "Catppuccin Mocha"); // base name is preserved
 /// ```
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 pub struct Theme {
     /// Theme name (e.g., "KDE Breeze", "Adwaita", "Windows 11").
     ///

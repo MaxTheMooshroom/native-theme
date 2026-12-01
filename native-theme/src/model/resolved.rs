@@ -12,6 +12,7 @@ use crate::Rgba;
 
 /// Fully resolved per-context icon sizes where every context is guaranteed populated.
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[non_exhaustive]
 pub struct ResolvedIconSizes {
     /// Icon size for toolbar buttons.
@@ -35,6 +36,7 @@ pub struct ResolvedIconSizes {
 /// written inline in
 /// `crate::resolve::validate_helpers::require_text_scale_entry` (private).
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[non_exhaustive]
 pub struct ResolvedTextScaleEntry {
     /// Font size in logical pixels. A size stated in points is converted at
@@ -53,6 +55,7 @@ pub struct ResolvedTextScaleEntry {
 
 /// A fully resolved text scale with all four typographic roles populated.
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[non_exhaustive]
 pub struct ResolvedTextScale {
     /// Caption / small label text.
@@ -74,6 +77,7 @@ pub struct ResolvedTextScale {
 /// Mirrors [`crate::model::ThemeDefaults`] with concrete types for every other field.
 /// Produced by the resolution/validation pipeline.
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[non_exhaustive]
 pub struct ResolvedDefaults {
     // ---- Base font ----
@@ -175,6 +179,7 @@ pub struct ResolvedDefaults {
 /// Mirrors [`crate::model::ThemeMode`] with concrete types for the required
 /// fields of all 26 per-widget structs plus defaults and text scale.
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[non_exhaustive]
 pub struct ResolvedTheme {
     /// Global defaults.

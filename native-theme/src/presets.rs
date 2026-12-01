@@ -17,6 +17,7 @@ use crate::{Error, Result, Theme};
 /// Returned by [`Theme::list_presets()`] and [`Theme::list_presets_for_platform()`]
 /// to provide richer metadata than bare preset names.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[non_exhaustive]
 pub struct PresetInfo {
     /// Machine-readable preset key (e.g. `"catppuccin-mocha"`, `"kde-breeze"`).

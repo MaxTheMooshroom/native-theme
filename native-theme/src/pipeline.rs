@@ -359,7 +359,7 @@ impl fmt::Display for PlatformPreset {
 /// pipeline merged the platform reader's output over
 /// ([`SystemTheme::version_match`](crate::SystemTheme::version_match)).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(feature = "type-info", derive(native_theme_derive::EnumInfo))]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 #[non_exhaustive]
 pub enum VersionMatch {
     /// The running version lies between the first version of the preset's

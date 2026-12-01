@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 /// the leftmost button"). See `docs/platform-facts.md:1559, 1529-1546,
 /// 1861-1862` for the authoritative citations.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[cfg_attr(feature = "type-info", derive(native_theme_derive::EnumInfo))]
+#[cfg_attr(feature = "type-info", derive(native_theme_derive::TypeInfo))]
 pub enum DialogButtonOrder {
     /// Primary button at the trailing (right) end -- GNOME, macOS, iOS style.
     #[default]
