@@ -56,7 +56,6 @@ macro_rules! sparse {
     (
         manual_serde
         $(#[$meta:meta])*
-        #[cfg_attr(feature = "facet", derive(facet::Facet))]
         pub struct $name:ident {
             $( $(#[$fmeta:meta])* $field:ident : $kind:ident $ty:ty ),* $(,)?
         }
@@ -64,13 +63,11 @@ macro_rules! sparse {
         sparse! {
             @struct [cfg_attr(any(), allow(unused))] [cfg_attr(any(), allow(unused))]
             $(#[$meta])*
-            #[cfg_attr(feature = "facet", derive(facet::Facet))]
             pub struct $name { $( $(#[$fmeta])* $field : $kind $ty, )* }
         }
     };
     (
         $(#[$meta:meta])*
-        #[cfg_attr(feature = "facet", derive(facet::Facet))]
         pub struct $name:ident {
             $( $(#[$fmeta:meta])* $field:ident : $kind:ident $ty:ty ),* $(,)?
         }
@@ -84,23 +81,21 @@ macro_rules! sparse {
             )]
             [cfg_attr(feature = "serde", serde(skip_serializing_if = "crate::serial::Skip::skip"))]
             $(#[$meta])*
-            #[cfg_attr(feature = "facet", derive(facet::Facet))]
             pub struct $name { $( $(#[$fmeta])* $field : $kind $ty, )* }
         }
     };
     (
         @struct [$smeta:meta] [$fattr:meta]
         $(#[$meta:meta])*
-        #[cfg_attr(feature = "facet", derive(facet::Facet))]
         pub struct $name:ident {
             $( $(#[$fmeta:meta])* $field:ident : $kind:ident $ty:ty ),* $(,)?
         }
     ) => {
         $(#[$meta])*
         #[derive(Clone, Debug, Default, PartialEq)]
-        #[$smeta]
         #[cfg_attr(feature = "facet", derive(facet::Facet))]
-#[non_exhaustive]
+        #[$smeta]
+        #[non_exhaustive]
         pub struct $name {
             $( $(#[$fmeta])* #[$fattr] pub $field: sparse!(@type $kind $ty), )*
         }
@@ -224,7 +219,6 @@ macro_rules! widget_patch {
                 "and under each part's exclusive groups as the preset declared them, so a rule meant ",
                 "only for an enabled widget states `not_states(DISABLED)`."
             )]
-            #[cfg_attr(feature = "facet", derive(facet::Facet))]
             pub struct $Rule {
                 /// Where the rule applies.
                 selector: selector RuleSelector<$M>,
@@ -240,7 +234,6 @@ macro_rules! widget_patch {
                 "The patch of `", stringify!($widget),
                 "`: its direct metrics and the rules appended to its parts."
             )]
-            #[cfg_attr(feature = "facet", derive(facet::Facet))]
             pub struct $Patch {
                 $(
                     #[doc = concat!("`", stringify!($set), "`, where stated.")]
@@ -366,7 +359,6 @@ macro_rules! widget_patch {
                 "The patch of `", stringify!($widget),
                 "`: its direct metrics and the properties of each part, applied unconditionally."
             )]
-            #[cfg_attr(feature = "facet", derive(facet::Facet))]
             pub struct $Patch {
                 $(
                     #[doc = concat!("`", stringify!($set), "`, where stated.")]
@@ -429,7 +421,6 @@ macro_rules! widget_patch {
 sparse! {
     /// A sparse [`PartStyle`]: each property it
     /// states becomes a [`PartProp`].
-    #[cfg_attr(feature = "facet", derive(facet::Facet))]
     pub struct PartPatch {
         /// `fill`.
         fill: opt Paint,
@@ -542,7 +533,6 @@ impl PartPatch {
 sparse! {
     /// A sparse [`TextStyle`]: each property it
     /// states becomes a [`TextProp`].
-    #[cfg_attr(feature = "facet", derive(facet::Facet))]
     pub struct TextPatch {
         /// `family`.
         family: opt Arc<str>,
@@ -623,7 +613,6 @@ impl TextPatch {
 sparse! {
     /// A sparse [`IconStyle`]: each property it
     /// states becomes an [`IconProp`].
-    #[cfg_attr(feature = "facet", derive(facet::Facet))]
     pub struct IconPatch {
         /// `size`.
         size: opt f32,
@@ -684,7 +673,6 @@ impl IconPatch {
 
 sparse! {
     /// A sparse [`SurfaceColors`].
-    #[cfg_attr(feature = "facet", derive(facet::Facet))]
     pub struct SurfacePatch {
         /// `background`.
         background: opt Color,
@@ -701,7 +689,6 @@ sparse! {
 
 sparse! {
     /// A sparse [`SelectionColors`].
-    #[cfg_attr(feature = "facet", derive(facet::Facet))]
     pub struct SelectionPatch {
         /// `background`.
         background: opt Color,
@@ -716,7 +703,6 @@ sparse! {
 
 sparse! {
     /// A sparse [`AccentColors`].
-    #[cfg_attr(feature = "facet", derive(facet::Facet))]
     pub struct AccentPatch {
         /// `fill`.
         fill: opt Color,
@@ -730,7 +716,6 @@ sparse! {
 sparse! {
     /// A sparse [`StatusColors`]; a status colour it changes takes the
     /// origin [`Custom`](RoleOrigin::Custom).
-    #[cfg_attr(feature = "facet", derive(facet::Facet))]
     pub struct StatusPatch {
         /// `fill`.
         fill: opt Color,
@@ -746,7 +731,6 @@ sparse! {
     /// replaces the resolved one. Only the role changes: widget parts already
     /// derived from it keep their colours (a [`Palette`](super::Palette)
     /// recolours coherently).
-    #[cfg_attr(feature = "facet", derive(facet::Facet))]
     pub struct ColorPatch {
         /// `window`.
         window: all SurfacePatch,
@@ -1231,7 +1215,6 @@ impl ListRule {
 sparse! {
     /// The widgets' patches, one entry per widget of a
     /// [`ResolvedTheme`].
-    #[cfg_attr(feature = "facet", derive(facet::Facet))]
     pub struct WidgetPatchMap {
         /// `button`.
         button: all ButtonPatch,
