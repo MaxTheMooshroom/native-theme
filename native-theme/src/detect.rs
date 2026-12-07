@@ -32,6 +32,7 @@ pub(crate) const SUBPROCESS_TIMEOUT: std::time::Duration = std::time::Duration::
 #[cfg(target_os = "linux")]
 #[non_exhaustive]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum LinuxDesktop {
     /// KDE Plasma desktop.
     Kde,
@@ -980,6 +981,7 @@ impl<T> CacheSlot<T> {
 /// value is read or replaced, never while a value is detected. A value
 /// detected while an invalidation of its field lands is returned to its
 /// caller but not cached.
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct DetectionContext {
     is_dark: CacheSlot<bool>,
     reduced_motion: CacheSlot<bool>,

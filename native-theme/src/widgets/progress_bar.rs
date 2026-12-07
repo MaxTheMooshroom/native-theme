@@ -7,6 +7,7 @@ use crate::style::PartStyle;
 /// A progress bar. The track's height is exact: `track.min_size[1]` equals
 /// `max_size[1]` on a horizontal bar.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct ProgressBarWidget {
     /// Native or synthesized.
@@ -20,6 +21,7 @@ pub struct ProgressBarWidget {
 
 /// The parts of a progress bar for one query.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct ProgressBarParts {
     /// The groove.

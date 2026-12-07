@@ -69,6 +69,7 @@
 /// theme-change block needs feature `watch`, the theme-file block `toml`.
 #[cfg(all(doctest, feature = "watch", feature = "toml"))]
 #[doc = include_str!("../README.md")]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct ReadmeDoctests;
 
 /// The methods and operators of a bit set over an unsigned integer whose
@@ -354,6 +355,7 @@ pub use window::{CaptionButtonKind, CaptionLayout, EdgeFlags, WindowChrome, Wind
 /// from the OS — not part of bundled presets. Outside this crate, start from
 /// [`AccessibilityPreferences::DEFAULT`] (or `default()`) and set fields.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct AccessibilityPreferences {
     /// Text scaling factor (`1.0` = no scaling): the user's preference for

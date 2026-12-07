@@ -15,6 +15,7 @@ type TabMatcher = Option<TabVariant>;
 /// (`min_size[1]` equal to `max_size[1]`). At rest the indicator is unstated,
 /// so the line is drawn for the selected tab only.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct TabWidget {
     /// Native or synthesized.
@@ -39,6 +40,7 @@ pub struct TabWidget {
 
 /// The parts of a tab bar for one query.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct TabParts {
     /// The strip behind the tabs.

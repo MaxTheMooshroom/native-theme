@@ -16,6 +16,7 @@ use super::paint::{BlendMode, Paint};
     derive(serde::Serialize, serde::Deserialize),
     serde(deny_unknown_fields)
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct FocusIndicator {
     /// The indicator's shape.
     pub kind: FocusKind,
@@ -65,6 +66,7 @@ impl FocusIndicator {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum FocusKind {
     /// A ring around the part.
     #[default]
@@ -89,6 +91,7 @@ pub enum FocusKind {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum FocusTrigger {
     /// Only when the focus came from the keyboard.
     KeyboardOnly,
@@ -104,6 +107,7 @@ pub enum FocusTrigger {
     derive(serde::Serialize, serde::Deserialize),
     serde(deny_unknown_fields)
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct RippleSpec {
     /// The ripple's colour.
     pub color: Color,
@@ -172,6 +176,7 @@ impl RippleSpec {
 /// [`StyleQuery::asked`]: crate::StyleQuery::asked
 /// [`StyleQuery::asking`]: crate::StyleQuery::asking
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct PartStyle {
     /// The fill.
@@ -249,6 +254,7 @@ impl Default for PartStyle {
 /// hover thickness). They are never set in [`PartStyle::stated`], where each
 /// dimension's `Option` says whether it is stated.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct PartStated(u32);
 
 impl PartStated {
@@ -310,6 +316,7 @@ bit_set!(PartStated, u32);
 /// that the theme states it for them in this query; and a connector keeping
 /// its own treatment of one flag asks the two queries described there.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct TextStyle {
     /// The font family.
@@ -377,6 +384,7 @@ impl Default for TextStyle {
 
 /// One bit per `TextStyle` property the theme states.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct TextStated(u16);
 
 impl TextStated {
@@ -415,6 +423,7 @@ bit_set!(TextStated, u16);
     derive(serde::Serialize, serde::Deserialize),
     serde(deny_unknown_fields)
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct TextDecoration {
     /// Which line.
     pub kind: DecorationKind,
@@ -432,6 +441,7 @@ pub struct TextDecoration {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum DecorationKind {
     /// No line.
     #[default]
@@ -452,6 +462,7 @@ pub enum DecorationKind {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum FontStyle {
     /// Upright.
     #[default]
@@ -471,6 +482,7 @@ pub enum FontStyle {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum FontSize {
     /// Typographic points (1/72 inch).
     Pt(f32),
@@ -495,6 +507,7 @@ impl FontSize {
 
 /// The width class of a font, OpenType OS/2 `usWidthClass` `1..=9`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct FontWidth(u16); // clamped to 1..=9; manual Default => Self::NORMAL (5)
 
 /// The narrowest width class (OpenType OS/2 `usWidthClass`, 1 = ultra-condensed).
@@ -540,6 +553,7 @@ impl Default for FontWidth {
 /// that the theme states it for them in this query; and a connector keeping
 /// its own treatment of one flag asks the two queries described there.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct IconStyle {
     /// The size, in logical pixels.
@@ -582,6 +596,7 @@ impl Default for IconStyle {
 
 /// One bit per `IconStyle` property the theme states.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct IconStated(u8);
 
 impl IconStated {
@@ -613,6 +628,7 @@ bit_set!(IconStated, u8);
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum IconRenderingMode {
     /// One colour.
     #[default]

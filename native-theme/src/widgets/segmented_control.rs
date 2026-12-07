@@ -8,6 +8,7 @@ use crate::style::{PartStyle, TextStyle};
 /// labels and the lines between them. The current segment is the one
 /// queried with `SELECTED`.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct SegmentedControlWidget {
     /// Native or synthesized.
@@ -25,6 +26,7 @@ pub struct SegmentedControlWidget {
 
 /// The parts of a segmented control for one query.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct SegmentedControlParts {
     /// The control's box.

@@ -7,6 +7,7 @@ use crate::style::{PartStyle, TextStyle};
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct StatusBarWidget {
     /// Native or synthesized.
     pub origin: WidgetOrigin,

@@ -7,6 +7,7 @@ use std::sync::Arc;
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct LayoutMetrics {
     /// The gap between adjacent widgets, in logical pixels; `None` where
     /// neither the platform nor the preset states it (same for the other three
@@ -43,6 +44,7 @@ pub struct LayoutMetrics {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum DialogButtonOrder {
     /// Primary button at the trailing (right) end: GNOME, macOS, iOS.
     PrimaryRight,
@@ -58,6 +60,7 @@ pub enum DialogButtonOrder {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum ArrowSide {
     /// Before the title, at the row's start: KDE, macOS.
     Leading,
@@ -73,6 +76,7 @@ pub enum ArrowSide {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum LabelSide {
     /// Before the track: GNOME, Android, macOS, iOS.
     Leading,
@@ -88,6 +92,7 @@ pub enum LabelSide {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum TabIndicatorSide {
     /// Along the tab's top edge, away from its page: KDE.
     Top,

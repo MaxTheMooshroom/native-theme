@@ -96,6 +96,7 @@ use std::thread::JoinHandle;
 /// }
 /// ```
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub enum ThemeChangeEvent {
     /// The OS theme changed.
@@ -142,6 +143,7 @@ pub enum ThemeChangeEvent {
 /// let _watcher = on_theme_change(|e| println!("{e:?}")).unwrap();
 /// ```
 #[must_use]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct ThemeSubscription {
     shutdown_tx: Option<mpsc::Sender<()>>,
     thread: Option<JoinHandle<()>>,

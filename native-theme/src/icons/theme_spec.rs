@@ -8,6 +8,7 @@ use crate::IconSet;
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct IconThemeSpec {
     /// The icon set.
     pub set: IconSet,
@@ -25,6 +26,7 @@ pub struct IconThemeSpec {
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 #[non_exhaustive]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct IconSizes {
     /// Toolbar buttons' icons.
     pub toolbar: Option<f32>,

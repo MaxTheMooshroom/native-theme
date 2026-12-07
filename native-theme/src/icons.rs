@@ -164,6 +164,7 @@ pub(crate) fn tint_monochrome(buffer: &mut [u8], rgb: Option<[u8; 3]>) {
 /// let _: IconId = "edit-copy".into();
 /// ```
 #[derive(Debug)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub enum IconId<'a> {
     /// Load by semantic role (most common).
@@ -254,6 +255,7 @@ impl<'a, T: IconProvider> From<&'a T> for IconId<'a> {
 /// ```
 #[derive(Debug)]
 #[must_use]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct FreedesktopLoader<'a> {
     // Fields read only in the Linux + system-icons cfg branch of `load`.
     #[allow(dead_code)]
@@ -550,6 +552,7 @@ impl<'a> FreedesktopLoader<'a> {
 /// drawn black unless [`Self::color`] gives it a foreground colour.
 #[derive(Debug)]
 #[must_use]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct SfSymbolsLoader<'a> {
     #[allow(dead_code)] // read only in the macOS cfg branch of `load`
     id: IconId<'a>,
@@ -636,6 +639,7 @@ impl<'a> SfSymbolsLoader<'a> {
 /// own colours.
 #[derive(Debug)]
 #[must_use]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct SegoeFluentLoader<'a> {
     #[allow(dead_code)] // read only in the Windows cfg branch of `load`
     id: IconId<'a>,
@@ -719,6 +723,7 @@ impl<'a> SegoeFluentLoader<'a> {
 /// Material SVGs are scalable at render time, so no `size` method.
 #[derive(Debug)]
 #[must_use]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct MaterialLoader<'a> {
     #[allow(dead_code)] // read only in the material-icons feature cfg branch of `load`
     id: IconId<'a>,
@@ -778,6 +783,7 @@ impl<'a> MaterialLoader<'a> {
 /// Loader for Lucide Icons (bundled SVG).
 #[derive(Debug)]
 #[must_use]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct LucideLoader<'a> {
     #[allow(dead_code)] // read only in the lucide-icons feature cfg branch of `load`
     id: IconId<'a>,
@@ -1436,6 +1442,7 @@ pub fn is_freedesktop_theme_available(theme: &str) -> bool {
 /// All other variants represent an explicit user choice that is preserved
 /// across theme re-applications.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub enum IconSetChoice {
     /// Follow the theme preset's recommendation.

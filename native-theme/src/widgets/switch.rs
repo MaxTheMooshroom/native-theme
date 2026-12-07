@@ -8,6 +8,7 @@ use crate::style::{PartStyle, TextStyle};
 /// An on/off switch: its track, its thumb and its label. The on switch is
 /// the one queried with `CHECKED`.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct SwitchWidget {
     /// Native or synthesized.
@@ -36,6 +37,7 @@ pub struct SwitchWidget {
 
 /// The parts of a switch for one query.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct SwitchParts {
     /// The track.

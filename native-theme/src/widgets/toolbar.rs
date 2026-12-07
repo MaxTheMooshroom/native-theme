@@ -8,6 +8,7 @@ use crate::style::{IconStyle, PartStyle, TextStyle};
 
 /// A toolbar and its buttons. The bar's least height is `bar.min_size[1]`.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct ToolbarWidget {
     /// Native or synthesized.
@@ -24,6 +25,7 @@ pub struct ToolbarWidget {
 
 /// The parts of a toolbar for one query.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct ToolbarParts {
     /// The bar.

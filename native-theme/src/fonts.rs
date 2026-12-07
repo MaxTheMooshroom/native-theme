@@ -17,6 +17,7 @@ use crate::FontStyle;
 
 /// What [`select_face`] knows about one candidate face.
 #[derive(Clone, Copy, Debug)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct FaceTraits<'a> {
     /// Every family name the face records.
     pub families: &'a [&'a str],
@@ -201,6 +202,7 @@ pub fn is_macos_system_mono_family(family: &str) -> bool {
 /// A face [`system_face`] chose: its bytes, and what fontdb records for it.
 #[cfg(feature = "system-fonts")]
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct SystemFace {
     /// The face's file, whole: for a face of a collection (`.ttc`), the
     /// collection, addressed by `index`.

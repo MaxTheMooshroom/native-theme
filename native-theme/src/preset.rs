@@ -44,6 +44,7 @@ use crate::IconSet;
 
 /// A bundled platform preset.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub enum Preset {
     /// GNOME's Adwaita.
@@ -296,6 +297,7 @@ impl Palettes {
 /// [`Theme::preset`], [`Theme::for_current_platform`], or (with the `toml`
 /// feature) `Theme::from_toml`.
 #[derive(Clone)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct Theme {
     preset: Preset,
     name: Option<Arc<str>>,

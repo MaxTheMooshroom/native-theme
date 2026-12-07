@@ -46,6 +46,7 @@ mod bundled;
     derive(serde::Serialize, serde::Deserialize),
     serde(deny_unknown_fields)
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct Palette {
     /// The palette's name, the resolved theme's name where the theme has no
     /// explicit name.

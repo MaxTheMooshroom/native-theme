@@ -7,6 +7,7 @@ use super::color::Color;
 
 /// What fills an area: nothing, one colour, or a stack of layers.
 #[derive(Clone, Debug, Default, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum Paint {
     /// No fill.
     #[default]
@@ -83,6 +84,7 @@ impl Paint {
 
 /// The layers of a [`Paint::Complex`]; made by [`Paint::layers`].
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct ComplexPaint {
     /// The layers, bottom to top; a layer holds no paint of its own.
@@ -91,6 +93,7 @@ pub struct ComplexPaint {
 
 /// One layer of a [`ComplexPaint`].
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub enum PaintLayer {
     /// One colour.
@@ -143,6 +146,7 @@ impl PaintLayer {
     derive(serde::Serialize, serde::Deserialize),
     serde(deny_unknown_fields)
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct GradientStop {
     /// The stop's position along the gradient, `0.0..=1.0`.
     pub offset: f32,
@@ -158,6 +162,7 @@ pub struct GradientStop {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum BlendMode {
     /// Source-over.
     #[default]
@@ -176,6 +181,7 @@ pub enum BlendMode {
 
 /// A backdrop material: a blurred, tinted view of what lies behind.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct MaterialSpec {
     /// Which platform material.
@@ -228,6 +234,7 @@ impl MaterialSpec {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum MaterialKind {
     /// Windows 11 Mica.
     Mica,

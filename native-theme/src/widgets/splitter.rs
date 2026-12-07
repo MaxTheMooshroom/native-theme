@@ -6,6 +6,7 @@ use crate::style::PartStyle;
 
 /// A splitter between two panes.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct SplitterWidget {
     /// Native or synthesized.
@@ -17,6 +18,7 @@ pub struct SplitterWidget {
 
 /// The parts of a splitter for one query.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct SplitterParts {
     /// The handle.

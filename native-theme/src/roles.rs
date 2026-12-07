@@ -9,6 +9,7 @@ use super::query::Surface;
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 #[non_exhaustive]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct SurfaceColors {
     /// The background.
     pub background: Option<Color>,
@@ -46,6 +47,7 @@ impl SurfaceColors {
 #[derive(Clone, Copy, Debug, PartialEq)]
 #[non_exhaustive]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct SelectionColors {
     /// The selection's background.
     pub background: Color,
@@ -79,6 +81,7 @@ impl SelectionColors {
 #[derive(Clone, Copy, Debug, PartialEq)]
 #[non_exhaustive]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct AccentColors {
     /// The accent's fill.
     pub fill: Color,
@@ -102,6 +105,7 @@ pub struct AccentColors {
     derive(serde::Serialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum RoleOrigin {
     /// The platform's own token for the role.
     Native,
@@ -117,6 +121,7 @@ pub enum RoleOrigin {
 #[derive(Clone, Copy, Debug, PartialEq)]
 #[non_exhaustive]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct StatusColors {
     /// The role's fill.
     pub fill: Color,
@@ -133,6 +138,7 @@ pub struct StatusColors {
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct ColorRoles {
     // 9 named surfaces (`window` always populates `background`, `foreground`, `foreground_muted`, `border`
     // on every bundled preset; every other surface slot stays `None` where no cited source states it)

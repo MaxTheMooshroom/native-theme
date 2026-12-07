@@ -3,6 +3,7 @@
 
 /// A parsed Pango font description: each optional field is `None` where the parser left it unset.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct PangoDescription {
     /// The family list, its entries joined by `,`; `None` when unset.
     pub family: Option<String>,

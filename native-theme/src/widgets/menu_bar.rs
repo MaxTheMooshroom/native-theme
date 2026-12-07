@@ -6,6 +6,7 @@ use crate::style::{PartStyle, TextStyle};
 
 /// A window's menu bar: the strip and its menu titles.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct MenuBarWidget {
     /// Native or synthesized.
@@ -20,6 +21,7 @@ pub struct MenuBarWidget {
 
 /// The parts of a menu bar for one query.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct MenuBarParts {
     /// The strip.

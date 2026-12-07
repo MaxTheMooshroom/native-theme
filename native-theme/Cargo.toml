@@ -75,8 +75,10 @@ system-icons = [
     "dep:windows",
     "material-icons",
 ]
+facet = ["dep:facet"]
 
 [dependencies]
+facet = { version = "0.31.8", optional = true }
 fontdb = { version = "0.23", optional = true, default-features = false, features = ["fs", "fontconfig", "memmap"] }
 resvg = { version = "0.50.0", optional = true, default-features = false }
 serde = { workspace = true, optional = true }

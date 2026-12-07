@@ -23,6 +23,7 @@ use super::window::CaptionLayout;
 /// [`ThemeContext`] and the [`SystemOverrides`]. Keeping `context` outside
 /// `SystemOverrides` keeps `Theme::context()` the single source of truth.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct SystemSnapshot {
     /// The preset the system's settings belong to.
@@ -48,6 +49,7 @@ impl SystemSnapshot {
 /// The system's settings as a reader gives them, or as an application with
 /// its own source of system settings states them.
 #[derive(Clone, Debug, Default, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct SystemOverrides {
     /// The colours per `(Scheme, Contrast)`, 0 to 4 entries, each applied
@@ -150,6 +152,7 @@ impl SystemOverrides {
 
 /// The colours a system states for one `(Scheme, Contrast)`.
 #[derive(Clone, Debug, Default, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct OsColors {
     /// Per-surface optional overrides (`window`..`osd`, both title bars, the button's face and text).
@@ -303,6 +306,7 @@ impl OsColors {
 /// [`SelectionColors`](crate::SelectionColors) with every colour optional: a
 /// system may state only a subset of the four colours.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct OsSelectionColors {
     /// The selection's background.
@@ -353,6 +357,7 @@ impl OsSelectionColors {
 
 /// The surfaces' colours a system states, each optional.
 #[derive(Clone, Debug, Default, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct OsSurfaceOverrides {
     /// A window's background surface.
@@ -472,6 +477,7 @@ impl OsSurfaceOverrides {
 
 /// KDE's colour effects for inactive and disabled widgets.
 #[derive(Clone, Copy, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct KdeColorEffects {
     /// The effects of `[ColorEffects:Inactive]`; `None` when the group's
@@ -503,6 +509,7 @@ impl KdeColorEffects {
 
 /// One `[ColorEffects:*]` group of KDE's colour scheme.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct KdeStateEffects {
     /// `[ColorEffects:*] Enable`.
@@ -555,6 +562,7 @@ impl KdeStateEffects {
 
 /// KDE's intensity effect.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum KdeIntensityEffect {
     /// None.
     #[default]
@@ -569,6 +577,7 @@ pub enum KdeIntensityEffect {
 
 /// KDE's colour effect.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum KdeColorEffect {
     /// None.
     #[default]
@@ -583,6 +592,7 @@ pub enum KdeColorEffect {
 
 /// KDE's contrast effect.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum KdeContrastEffect {
     /// None.
     #[default]
@@ -596,6 +606,7 @@ pub enum KdeContrastEffect {
 /// A font as reported by the operating system. Each field is `None` when the
 /// OS setting omits it, leaving the preset's value intact.
 #[derive(Clone, Debug, Default, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct OsFont {
     /// The family.
@@ -637,6 +648,7 @@ impl OsFont {
 
 /// Windows' accent shades.
 #[derive(Clone, Copy, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct WindowsAccentRamp {
     /// `AccentLight1..3`; a shade is `None` when its individual read failed.
     pub light: [Option<Color>; 3],
@@ -646,6 +658,7 @@ pub struct WindowsAccentRamp {
 
 /// A non-fatal partial fallback of a read.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct DiagnosticEntry {
     /// What was being read.

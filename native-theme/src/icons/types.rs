@@ -36,6 +36,7 @@ use std::borrow::Cow;
 /// assert!(IconRole::ALL.iter().any(|role| role.name() == "action-save"));
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub enum IconRole {
     // Dialog / Alert (6)
@@ -320,6 +321,7 @@ impl IconRole {
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[non_exhaustive]
 #[must_use]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum IconData {
     /// SVG content as raw bytes (from freedesktop themes, bundled icon sets).
     ///
@@ -379,6 +381,7 @@ impl IconData {
     derive(serde::Serialize, serde::Deserialize),
     serde(try_from = "RawRgbaData")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct RgbaData {
     width: u32,
     height: u32,
@@ -472,6 +475,7 @@ impl TryFrom<RawRgbaData> for RgbaData {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "kebab-case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub enum IconSet {
     /// Apple SF Symbols (macOS, iOS).

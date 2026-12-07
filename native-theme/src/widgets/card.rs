@@ -6,6 +6,7 @@ use crate::style::PartStyle;
 
 /// A card: a box grouping related content.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct CardWidget {
     /// Native or synthesized.
@@ -15,6 +16,7 @@ pub struct CardWidget {
 
 /// The parts of a card for one query.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct CardParts {
     /// The box.

@@ -7,6 +7,7 @@ use crate::style::{PartStyle, TextStyle};
 /// A single-line text field (`input`) or a multi-line one (`text_area`).
 /// The caret is the theme's (`ResolvedTheme::caret`, `colors.caret`).
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct InputWidget {
     /// Native or synthesized.
@@ -22,6 +23,7 @@ pub struct InputWidget {
 
 /// The parts of a text input for one query.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct InputParts {
     /// The field's frame and background.

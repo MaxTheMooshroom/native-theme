@@ -15,6 +15,7 @@ use crate::icons::IconData;
 
 /// Error returned when attempting to create a [`FrameList`] from an empty vec.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct EmptyFrameListError;
 
 impl std::fmt::Display for EmptyFrameListError {
@@ -46,6 +47,7 @@ impl std::error::Error for EmptyFrameListError {}
 /// ```
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct FrameList(Vec<IconData>);
 
 impl FrameList {
@@ -118,6 +120,7 @@ impl<'de> serde::Deserialize<'de> for FrameList {
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub enum TransformAnimation {
     /// Continuous 360-degree rotation.
@@ -130,6 +133,7 @@ pub enum TransformAnimation {
 /// Data for a frame-based animation. Fields are private; use accessor methods.
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct FramesData {
     frames: FrameList,
     frame_duration_ms: NonZeroU32,
@@ -152,6 +156,7 @@ impl FramesData {
 /// Data for a transform-based animation. Fields are private; use accessor methods.
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct TransformData {
     icon: IconData,
     animation: TransformAnimation,
@@ -221,6 +226,7 @@ impl TransformData {
 /// ```
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub enum AnimatedIcon {
     /// A sequence of pre-rendered frames played at a fixed interval (loops infinitely).

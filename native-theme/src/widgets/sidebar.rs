@@ -9,6 +9,7 @@ use crate::style::{IconStyle, PartStyle, TextStyle};
 /// A sidebar: its panel, its items and the headers of its sections. The
 /// selected item is the one queried with `SELECTED`.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct SidebarWidget {
     /// Native or synthesized.
@@ -25,6 +26,7 @@ pub struct SidebarWidget {
 
 /// The parts of a sidebar for one query.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct SidebarParts {
     /// The panel.

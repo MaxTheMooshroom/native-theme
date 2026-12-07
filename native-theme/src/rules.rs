@@ -19,6 +19,7 @@ use super::window::EdgeFlags;
 
 /// One property of a [`PartStyle`], as a rule states it.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub enum PartProp {
     /// `fill`.
@@ -57,6 +58,7 @@ pub enum PartProp {
 
 /// One property of a [`TextStyle`], as a rule states it.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub enum TextProp {
     /// `family`.
@@ -86,6 +88,7 @@ pub enum TextProp {
 
 /// One property of an [`IconStyle`], as a rule states it.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub enum IconProp {
     /// `size`.
@@ -125,6 +128,7 @@ impl<V: Copy + std::fmt::Debug + PartialEq + Eq> VariantMatcher<V> for Option<V>
 
 /// Matches a [`ButtonKind`]; a `None` field matches every value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct ButtonMatcher {
     /// The variant to match.
     pub variant: Option<ButtonVariant>,
@@ -140,6 +144,7 @@ impl VariantMatcher<ButtonKind> for ButtonMatcher {
 
 /// Matches a [`ListKind`]; a `None` field matches every value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct ListMatcher {
     /// The list variant to match.
     pub variant: Option<ListVariant>,
@@ -156,6 +161,7 @@ impl VariantMatcher<ListKind> for ListMatcher {
 /// When a rule applies: every required state set, no forbidden state set,
 /// and each stated axis equal to the query's.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct RuleSelector<M = ()> {
     /// States that must all be set.
@@ -214,6 +220,7 @@ struct RuleEntry<M> {
 /// the bit as it was; in this test `FOCUS_VISIBLE` is read as `FOCUSED`, in
 /// the asked flags and in the rule's. It allocates nothing and never panics.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct RuleSet<T, P, M = ()> {
     base: T,
     exclusive: &'static [&'static [WidgetState]], // e.g. &[&[DISABLED, PRESSED, HOVER]]

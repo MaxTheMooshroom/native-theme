@@ -8,6 +8,7 @@
     derive(serde::Serialize, serde::Deserialize),
     serde(deny_unknown_fields)
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct Transition {
     /// The duration, in milliseconds.
     pub duration_ms: u32,
@@ -25,6 +26,7 @@ pub struct Transition {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case", deny_unknown_fields)
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum Timing {
     /// Linear.
     #[default]
@@ -54,6 +56,7 @@ pub enum Timing {
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 #[non_exhaustive]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct CaretSpec {
     /// The width, in logical pixels; `None` where unstated.
     pub width: Option<f32>,
@@ -79,6 +82,7 @@ pub struct CaretSpec {
     derive(serde::Serialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum CaretShape {
     /// A vertical bar.
     Bar,
@@ -93,6 +97,7 @@ pub enum CaretShape {
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 #[non_exhaustive]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct UiTimings {
     /// The delay before a tooltip shows, in milliseconds.
     pub tooltip_show_ms: Option<u32>,
@@ -120,6 +125,7 @@ pub struct UiTimings {
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 #[non_exhaustive]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct MotionTokens {
     /// A fast transition.
     pub fast: Option<Transition>,
@@ -144,6 +150,7 @@ pub struct MotionTokens {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum DialogEntranceStyle {
     /// Fades in while scaling up to its full size: Windows, GNOME, Material.
     ScaleFade,
@@ -163,6 +170,7 @@ pub enum DialogEntranceStyle {
     derive(serde::Serialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum ThemeChangePolicy {
     /// At once.
     Instant,

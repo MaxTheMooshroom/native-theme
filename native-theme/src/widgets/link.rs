@@ -6,6 +6,7 @@ use crate::style::{PartStyle, TextStyle};
 
 /// A hyperlink. Its underline is its label's `decoration`, per state.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct LinkWidget {
     /// Native or synthesized.
@@ -16,6 +17,7 @@ pub struct LinkWidget {
 
 /// The parts of a hyperlink for one query.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct LinkParts {
     /// The box behind the link's text.

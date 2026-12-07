@@ -5,6 +5,7 @@ use std::collections::BTreeMap;
 
 /// The fields `QFont::fromString` sets: each `Some` where the call set it, `None` where it left it.
 #[derive(Debug, Clone, PartialEq, Default)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct QtFontFields {
     /// The family, the first field as it is.
     pub family: Option<String>,

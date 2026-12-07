@@ -8,6 +8,7 @@ use crate::style::PartStyle;
 /// `max_size` across the slider's axis; the thumb's size likewise on
 /// `thumb`.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct SliderWidget {
     /// Native or synthesized.
@@ -25,6 +26,7 @@ pub struct SliderWidget {
 
 /// The parts of a slider for one query.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct SliderParts {
     /// The whole track.

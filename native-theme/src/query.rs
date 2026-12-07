@@ -17,6 +17,7 @@
     derive(serde::Serialize, serde::Deserialize),
     serde(deny_unknown_fields)
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct ThemeContext {
     /// Light or dark.
     pub scheme: Scheme,
@@ -169,6 +170,7 @@ impl ThemeContext {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum Scheme {
     /// Light.
     #[default]
@@ -185,6 +187,7 @@ pub enum Scheme {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum Contrast {
     /// The platform's normal contrast.
     #[default]
@@ -203,6 +206,7 @@ pub enum Contrast {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum MotionPreference {
     /// Full motion.
     #[default]
@@ -220,6 +224,7 @@ pub enum MotionPreference {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum Direction {
     /// Left to right.
     #[default]
@@ -236,6 +241,7 @@ pub enum Direction {
 /// `FOCUS_VISIBLE` implies `FOCUSED`: rule evaluation adds `FOCUSED` to a
 /// query that sets `FOCUS_VISIBLE`, so a rule on `FOCUSED` matches both.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct WidgetState(u32);
 
 impl WidgetState {
@@ -295,6 +301,7 @@ bit_set!(WidgetState, u32);
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum ControlSize {
     /// Mini.
     Mini,
@@ -317,6 +324,7 @@ pub enum ControlSize {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum Surface {
     /// A window's background.
     #[default]
@@ -350,6 +358,7 @@ pub enum Surface {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum GroupPosition {
     /// Not in a group.
     #[default]
@@ -369,6 +378,7 @@ pub enum GroupPosition {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum Orientation {
     /// Horizontal.
     #[default]
@@ -384,6 +394,7 @@ pub enum Orientation {
 /// For widgets with variant axes, use the type aliases [`ButtonQuery`],
 /// [`InputQuery`], [`TabQuery`], and [`ListQuery`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct StyleQuery<V = ()> {
     /// The widget's interaction and semantic state.
@@ -501,6 +512,7 @@ impl<V: Default> From<WidgetState> for StyleQuery<V> {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum ButtonVariant {
     /// The standard button.
     #[default]
@@ -529,6 +541,7 @@ pub enum ButtonVariant {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum ButtonShape {
     /// The platform's default shape.
     #[default]
@@ -543,6 +556,7 @@ pub enum ButtonShape {
 
 /// A button's variant axis: its variant and shape.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct ButtonKind {
     /// The variant.
     pub variant: ButtonVariant,
@@ -635,6 +649,7 @@ impl From<ButtonVariant> for ButtonQuery {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum InputVariant {
     /// The standard field.
     #[default]
@@ -666,6 +681,7 @@ impl From<InputVariant> for InputQuery {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum TabVariant {
     /// The standard tab.
     #[default]
@@ -695,6 +711,7 @@ impl From<TabVariant> for TabQuery {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum ListVariant {
     /// A plain list.
     #[default]
@@ -710,6 +727,7 @@ pub enum ListVariant {
 /// A list row's variant axis: the list's variant and whether the row is an
 /// alternate one.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct ListKind {
     /// The list's variant.
     pub variant: ListVariant,

@@ -18,6 +18,7 @@ use super::style::{TextStated, TextStyle};
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct Typography {
     /// The largest display text.
     pub display: Option<TextStyle>,
@@ -129,6 +130,7 @@ impl Typography {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 #[non_exhaustive]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct TextRendering {
     /// The antialiasing.
     pub antialiasing: Option<Antialiasing>,
@@ -167,6 +169,7 @@ impl TextRendering {
     derive(serde::Serialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum Antialiasing {
     /// None.
     None,
@@ -185,6 +188,7 @@ pub enum Antialiasing {
     derive(serde::Serialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum FontHinting {
     /// None.
     None,
@@ -205,6 +209,7 @@ pub enum FontHinting {
     derive(serde::Serialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum SubpixelOrder {
     /// No subpixel order.
     None,

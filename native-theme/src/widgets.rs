@@ -34,6 +34,7 @@ use super::window::WindowChrome;
     derive(serde::Serialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum WidgetOrigin {
     /// The platform's own control, styled from its sources.
     Native,
@@ -112,6 +113,7 @@ fn unstated_icon<M>() -> IconRules<M> {
 
 /// A push button.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct ButtonWidget {
     /// Native or synthesized.
@@ -128,6 +130,7 @@ pub struct ButtonWidget {
 
 /// The parts of a button for one query.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct ButtonParts {
     /// The button's body.
@@ -200,6 +203,7 @@ impl ButtonWidget {
 
 /// A check box.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct CheckboxWidget {
     /// Native or synthesized.
@@ -216,6 +220,7 @@ pub struct CheckboxWidget {
 
 /// The parts of a check box for one query.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct CheckboxParts {
     /// The box.
@@ -288,6 +293,7 @@ impl CheckboxWidget {
 
 /// A radio button.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct RadioWidget {
     /// Native or synthesized.
@@ -304,6 +310,7 @@ pub struct RadioWidget {
 
 /// The parts of a radio button for one query.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct RadioParts {
     /// The circle.
@@ -377,6 +384,7 @@ impl RadioWidget {
 /// A scroll bar. The groove's thickness is exact: `track.min_size` equals
 /// `max_size` across the bar's axis; the thumb's likewise on `thumb`.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct ScrollbarWidget {
     /// Native or synthesized.
@@ -391,6 +399,7 @@ pub struct ScrollbarWidget {
 
 /// The parts of a scroll bar for one query.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct ScrollbarParts {
     /// The groove.
@@ -459,6 +468,7 @@ impl ScrollbarWidget {
 /// `corners`. A `highlight` whose margin and corners are unstated covers the
 /// row's rectangle (spec §5, "The list's `row` and `highlight`").
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct ListWidget {
     /// Native or synthesized.
@@ -476,6 +486,7 @@ pub struct ListWidget {
 
 /// The parts of a list for one query.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct ListParts {
     /// The view's frame and background.
@@ -597,6 +608,7 @@ impl ListWidget {
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct TooltipWidget {
     /// Native or synthesized.
     pub origin: WidgetOrigin,
@@ -638,6 +650,7 @@ impl TooltipWidget {
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct ResolvedTheme {
     /// The theme's name.
     pub name: Arc<str>,

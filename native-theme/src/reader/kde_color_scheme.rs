@@ -3,6 +3,7 @@
 
 /// The colour scheme Plasma reports for an application's palette.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum Scheme {
     /// The window colour's grey is 192 or more.
     Light,

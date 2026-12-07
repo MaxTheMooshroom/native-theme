@@ -13,6 +13,7 @@ use super::paint::Paint;
     derive(serde::Serialize, serde::Deserialize),
     serde(deny_unknown_fields)
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct Edges {
     /// The top side.
     pub top: f32,
@@ -69,6 +70,7 @@ impl Edges {
 
 /// A part's corner radii and the curve that draws them.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct Corners {
     /// The radii.
     pub radius: CornerRadius,
@@ -113,6 +115,7 @@ impl Corners {
 
 /// The radii of a part's corners, in logical pixels.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub enum CornerRadius {
     /// Square corners.
@@ -150,6 +153,7 @@ pub enum CornerRadius {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum CornerCurve {
     /// A circular arc.
     #[default]
@@ -160,6 +164,7 @@ pub enum CornerCurve {
 
 /// A part's outline.
 #[derive(Clone, Debug, Default, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum Stroke {
     /// No outline.
     #[default]
@@ -262,6 +267,7 @@ impl Stroke {
 
 /// The sides of a [`Stroke::Complex`]; made by [`Stroke::sides`].
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct ComplexStroke {
     /// The top side.
@@ -283,6 +289,7 @@ pub struct ComplexStroke {
     derive(serde::Serialize, serde::Deserialize),
     serde(deny_unknown_fields)
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct StrokeSide {
     /// The width, in logical pixels.
     pub width: f32,
@@ -298,6 +305,7 @@ pub struct StrokeSide {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum StrokeAlign {
     /// Inside the edge.
     #[default]
@@ -315,6 +323,7 @@ pub enum StrokeAlign {
     derive(serde::Serialize, serde::Deserialize),
     serde(default, deny_unknown_fields)
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct ShadowLayer {
     /// The horizontal offset, in logical pixels.
     pub offset_x: f32,
@@ -337,6 +346,7 @@ pub struct ShadowLayer {
     derive(serde::Serialize, serde::Deserialize),
     serde(default, deny_unknown_fields)
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct Transform {
     /// The horizontal and vertical scale.
     pub scale: [f32; 2], // default [1.0, 1.0]
@@ -381,6 +391,7 @@ impl Default for Transform {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum Cursor {
     /// The platform's default arrow.
     #[default]

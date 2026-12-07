@@ -13,6 +13,7 @@ use crate::style::{IconStyle, PartStyle, TextStyle};
 /// connectors fall back to `popover.panel` for the popup frame when the menu
 /// states none.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct MenuWidget {
     /// Native or synthesized.
@@ -30,6 +31,7 @@ pub struct MenuWidget {
 
 /// The parts of a menu for one query.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct MenuParts {
     /// The popup's box.

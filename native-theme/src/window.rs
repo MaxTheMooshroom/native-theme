@@ -10,6 +10,7 @@ use super::widgets::WidgetOrigin;
 
 /// A set of a rectangle's edges, as bits of a `u8`.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct EdgeFlags(u8);
 
 impl EdgeFlags {
@@ -37,6 +38,7 @@ bit_set!(EdgeFlags, u8);
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "snake_case")
 )]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub enum CaptionButtonKind {
     /// Closes the window.
     Close,
@@ -53,6 +55,7 @@ pub enum CaptionButtonKind {
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct CaptionLayout {
     /// The buttons at the leading end.
     pub leading: Arc<[CaptionButtonKind]>,
@@ -73,6 +76,7 @@ impl CaptionLayout {
 /// keeps window chrome, selections, and controls coherent without a separate
 /// `active` flag.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct WindowState {
     /// The window is maximized.
@@ -122,6 +126,7 @@ type CaptionIconRules = RuleSet<IconStyle, IconProp, Option<CaptionButtonKind>>;
 /// touch the edges in `state.tiled` and drops the outer shadows by value, so
 /// every query allocates nothing.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct WindowChrome {
     /// Native or synthesized.

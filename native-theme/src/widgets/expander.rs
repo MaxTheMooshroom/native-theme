@@ -11,6 +11,7 @@ use crate::style::{IconStyle, PartStyle, TextStyle};
 /// the content below it. Its frame is `container`, drawn where
 /// `frame_enabled`.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct ExpanderWidget {
     /// Native or synthesized.
@@ -35,6 +36,7 @@ pub struct ExpanderWidget {
 
 /// The parts of an expander for one query.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct ExpanderParts {
     /// The frame around header and content.

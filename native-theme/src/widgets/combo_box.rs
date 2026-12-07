@@ -10,6 +10,7 @@ use crate::style::{IconStyle, PartStyle, TextStyle};
 /// current choice's label and the chevron. The open combo box is the one
 /// queried with `OPEN`.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct ComboBoxWidget {
     /// Native or synthesized.
@@ -27,6 +28,7 @@ pub struct ComboBoxWidget {
 
 /// The parts of a combo box for one query.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
 pub struct ComboBoxParts {
     /// The field.

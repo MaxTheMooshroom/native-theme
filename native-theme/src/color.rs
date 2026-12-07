@@ -38,6 +38,7 @@ use super::error::Error;
 /// channel is an exact 8-bit sRGB value in `0.0..=1.0`, and the lossless
 /// `srgb(r, g, b, a)` otherwise.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 pub struct Color {
     /// Red, gamma-encoded.
     pub r: f32,
