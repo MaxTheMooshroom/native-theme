@@ -37,8 +37,8 @@ use std::borrow::Cow;
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
-#[non_exhaustive]
 #[cfg_attr(feature = "facet", repr(u8))]
+#[non_exhaustive]
 pub enum IconRole {
     // Dialog / Alert (6)
     /// Warning indicator for dialogs
@@ -478,8 +478,8 @@ impl TryFrom<RawRgbaData> for RgbaData {
     serde(rename_all = "kebab-case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
-#[non_exhaustive]
 #[cfg_attr(feature = "facet", repr(u8))]
+#[non_exhaustive]
 pub enum IconSet {
     /// Apple SF Symbols (macOS, iOS).
     SfSymbols,

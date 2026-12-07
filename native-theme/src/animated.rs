@@ -121,8 +121,8 @@ impl<'de> serde::Deserialize<'de> for FrameList {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
-#[non_exhaustive]
 #[cfg_attr(feature = "facet", repr(u8))]
+#[non_exhaustive]
 pub enum TransformAnimation {
     /// Continuous 360-degree rotation.
     Spin {
@@ -228,8 +228,8 @@ impl TransformData {
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
-#[non_exhaustive]
 #[cfg_attr(feature = "facet", repr(u8))]
+#[non_exhaustive]
 pub enum AnimatedIcon {
     /// A sequence of pre-rendered frames played at a fixed interval (loops infinitely).
     Frames(FramesData),

@@ -116,8 +116,8 @@ impl Corners {
 /// The radii of a part's corners, in logical pixels.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
-#[non_exhaustive]
 #[cfg_attr(feature = "facet", repr(u8))]
+#[non_exhaustive]
 pub enum CornerRadius {
     /// Square corners.
     #[default]

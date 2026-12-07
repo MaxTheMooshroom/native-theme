@@ -20,8 +20,8 @@ use crate::style::push_note;
 
 /// A byte buffer for one font face.
 #[derive(Clone)]
-#[non_exhaustive]
 #[cfg_attr(feature = "facet", repr(u8))]
+#[non_exhaustive]
 pub enum FontBytes {
     /// `&'static [u8]`, typically `include_bytes!`. Registered with `FontData::from_static`
     /// (`epaint-0.37.0/src/text/font_data.rs:31`), which wraps the reference and copies no

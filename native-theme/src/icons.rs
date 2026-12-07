@@ -165,8 +165,8 @@ pub(crate) fn tint_monochrome(buffer: &mut [u8], rgb: Option<[u8; 3]>) {
 /// ```
 #[derive(Debug)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
-#[non_exhaustive]
 #[cfg_attr(feature = "facet", repr(u8))]
+#[non_exhaustive]
 pub enum IconId<'a> {
     /// Load by semantic role (most common).
     Role(IconRole),
@@ -1444,8 +1444,8 @@ pub fn is_freedesktop_theme_available(theme: &str) -> bool {
 /// across theme re-applications.
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
-#[non_exhaustive]
 #[cfg_attr(feature = "facet", repr(u8))]
+#[non_exhaustive]
 pub enum IconSetChoice {
     /// Follow the theme preset's recommendation.
     ///

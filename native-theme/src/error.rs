@@ -6,8 +6,8 @@ use std::fmt;
 /// dispatch without matching every variant.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
-#[non_exhaustive]
 #[cfg_attr(feature = "facet", repr(u8))]
+#[non_exhaustive]
 pub enum ErrorKind {
     /// A platform reader or watcher is unavailable or failed, or a needed
     /// Cargo feature is off.
@@ -29,8 +29,8 @@ pub enum ErrorKind {
 /// without breaking callers.
 #[derive(Debug)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
-#[non_exhaustive]
 #[cfg_attr(feature = "facet", repr(u8))]
+#[non_exhaustive]
 pub enum Error {
     /// A Cargo feature the call needs is not enabled.
     FeatureDisabled {

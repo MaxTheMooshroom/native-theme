@@ -108,8 +108,8 @@ use crate::colors::over;
 
 /// A part of a theme-drawn control, as [`PartBounds`] names it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-#[non_exhaustive]
 #[cfg_attr(feature = "facet", repr(u8))]
+#[non_exhaustive]
 pub enum Part {
     /// A checkbox's box or a radio button's circle.
     Indicator,

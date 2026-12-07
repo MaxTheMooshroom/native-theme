@@ -22,8 +22,8 @@
 /// separate because they track two different moving sides, not because they use different
 /// vocabularies.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
-#[non_exhaustive]
 #[cfg_attr(feature = "facet", repr(u8))]
+#[non_exhaustive]
 pub enum Role {
     /// The window: `ResolvedTheme::window`.
     Window,
@@ -88,8 +88,8 @@ pub enum Role {
 /// so widget state stays where the state already lives and a mis-typed variant cannot silently
 /// invert a condition.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord)]
-#[non_exhaustive]
 #[cfg_attr(feature = "facet", repr(u8))]
+#[non_exhaustive]
 pub enum RoleVariant {
     /// Resting appearance.
     #[default]
@@ -133,8 +133,8 @@ pub enum RoleVariant {
 /// the popup's `Style`). `Surface::Panel` carries a [`PanelSide`] matching
 /// egui 0.37's unified `egui::Panel`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
-#[non_exhaustive]
 #[cfg_attr(feature = "facet", repr(u8))]
+#[non_exhaustive]
 pub enum Surface {
     /// `Window::frame` (`egui/src/containers/window.rs:265`).
     ///
@@ -201,8 +201,8 @@ pub enum PanelSide {
 /// (`native_theme::Typography`), laid over the body's, or the body's where the theme
 /// defines no such style.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-#[non_exhaustive]
 #[cfg_attr(feature = "facet", repr(u8))]
+#[non_exhaustive]
 pub enum TextRole {
     /// Caption / small label text: `typography.caption`.
     Caption,

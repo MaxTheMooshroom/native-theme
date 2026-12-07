@@ -95,8 +95,8 @@ pub struct ComplexPaint {
 /// One layer of a [`ComplexPaint`].
 #[derive(Clone, Debug, PartialEq)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
-#[non_exhaustive]
 #[cfg_attr(feature = "facet", repr(u8))]
+#[non_exhaustive]
 pub enum PaintLayer {
     /// One colour.
     Solid {

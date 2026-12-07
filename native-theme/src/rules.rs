@@ -20,8 +20,8 @@ use super::window::EdgeFlags;
 /// One property of a [`PartStyle`], as a rule states it.
 #[derive(Clone, Debug, PartialEq)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
-#[non_exhaustive]
 #[cfg_attr(feature = "facet", repr(u8))]
+#[non_exhaustive]
 pub enum PartProp {
     /// `fill`.
     Fill(Paint),
@@ -60,8 +60,8 @@ pub enum PartProp {
 /// One property of a [`TextStyle`], as a rule states it.
 #[derive(Clone, Debug, PartialEq)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
-#[non_exhaustive]
 #[cfg_attr(feature = "facet", repr(u8))]
+#[non_exhaustive]
 pub enum TextProp {
     /// `family`.
     Family(Arc<str>),
@@ -91,8 +91,8 @@ pub enum TextProp {
 /// One property of an [`IconStyle`], as a rule states it.
 #[derive(Clone, Debug, PartialEq)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
-#[non_exhaustive]
 #[cfg_attr(feature = "facet", repr(u8))]
+#[non_exhaustive]
 pub enum IconProp {
     /// `size`.
     Size(f32),
