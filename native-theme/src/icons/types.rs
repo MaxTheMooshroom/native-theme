@@ -330,7 +330,7 @@ pub enum IconData {
     /// Bundled icons use `Cow::Borrowed` for zero-copy access to compile-time
     /// embedded data. Runtime-loaded icons (freedesktop, custom providers)
     /// use `Cow::Owned`.
-    Svg(Cow<'static, [u8]>),
+    Svg(#[cfg_attr(feature = "facet", facet(opaque))] Cow<'static, [u8]>),
 
     /// Rasterized RGBA pixels (from macOS/Windows system APIs).
     ///

@@ -92,6 +92,7 @@ pub struct WindowState {
 /// A window frame's style, and that style's inset shadows alone, which a
 /// tiled window's frame keeps.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 struct FrameStyle {
     style: PartStyle,
     inset_shadows: Option<Arc<[ShadowLayer]>>,

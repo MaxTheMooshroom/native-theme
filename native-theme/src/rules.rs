@@ -203,6 +203,7 @@ impl<M> RuleSelector<M> {
 /// A rule: its selector and the range of its properties in the rule set's
 /// flat property list.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
 struct RuleEntry<M> {
     selector: RuleSelector<M>,
     start: u32,

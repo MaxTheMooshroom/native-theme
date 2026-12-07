@@ -250,6 +250,8 @@ type Transform = Arc<dyn Fn(&mut ResolvedTheme) + Send + Sync>;
 /// A theme's palettes (spec §6, the three palette methods): one that locks
 /// the effective scheme to its own, or one slot per scheme.
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 enum Palettes {
     /// [`Theme::with_palette`]'s palette.
     Lock(Arc<Palette>),
@@ -308,6 +310,7 @@ pub struct Theme {
     accent: Option<Color>,
     preserve_palette_in_high_contrast: bool,
     patches: Vec<ThemePatch>,
+    #[cfg_attr(feature = "facet", facet(opaque))]
     transforms: Vec<Transform>,
 }
 

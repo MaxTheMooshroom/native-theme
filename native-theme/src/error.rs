@@ -5,8 +5,6 @@ use std::fmt;
 /// Coarse category of an [`Error`], returned by [`Error::kind`], for broad
 /// dispatch without matching every variant.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(feature = "facet", derive(facet::Facet))]
-#[cfg_attr(feature = "facet", repr(u8))]
 #[non_exhaustive]
 pub enum ErrorKind {
     /// A platform reader or watcher is unavailable or failed, or a needed
@@ -28,8 +26,6 @@ pub enum ErrorKind {
 /// variant. This enum is `#[non_exhaustive]` so new variants can be added
 /// without breaking callers.
 #[derive(Debug)]
-#[cfg_attr(feature = "facet", derive(facet::Facet))]
-#[cfg_attr(feature = "facet", repr(u8))]
 #[non_exhaustive]
 pub enum Error {
     /// A Cargo feature the call needs is not enabled.

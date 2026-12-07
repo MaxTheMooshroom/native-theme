@@ -173,7 +173,7 @@ pub enum IconId<'a> {
     /// Load by platform-specific name string.
     Name(&'a str),
     /// Load via a custom [`IconProvider`] implementation.
-    Custom(&'a dyn IconProvider),
+    Custom(#[cfg_attr(feature = "facet", facet(opaque))] &'a dyn IconProvider),
 }
 
 impl From<IconRole> for IconId<'_> {
@@ -255,8 +255,8 @@ impl<'a, T: IconProvider> From<&'a T> for IconId<'a> {
 /// # }
 /// ```
 #[derive(Debug)]
-#[must_use]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[must_use]
 pub struct FreedesktopLoader<'a> {
     // Fields read only in the Linux + system-icons cfg branch of `load`.
     #[allow(dead_code)]
@@ -271,6 +271,8 @@ pub struct FreedesktopLoader<'a> {
 
 /// What a [`FreedesktopLoader`] looks up.
 #[derive(Debug)]
+#[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 enum Wanted<'a> {
     /// One icon: a role, a name or a provider ([`FreedesktopLoader::new`]).
     // Read only in the Linux + system-icons cfg branch of `load`.
