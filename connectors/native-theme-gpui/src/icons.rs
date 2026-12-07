@@ -1232,7 +1232,6 @@ fn to_rgba(color: Hsla) -> native_theme::Color {
 /// order comes to. `Any`: any icon the set has, for a caller that draws an
 /// image in its own colours too.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[cfg_attr(feature = "facet", repr(u8))]
 #[non_exhaustive]
 pub enum IconUse {
     /// Only an icon a mask of one colour carries as it is.

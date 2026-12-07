@@ -22,7 +22,6 @@ use crate::{AccessibilityPreferences, IconSet, Role, RoleVariant, Surface};
 /// exhaustive: `#[non_exhaustive]` on a *tuple* variant makes it unconstructible outside this
 /// crate (`E0603`, verified), and constructing them is the documented call shape.
 #[derive(Clone, Debug, PartialEq, Eq)]
-#[cfg_attr(feature = "facet", repr(u8))]
 #[non_exhaustive]
 pub enum Note {
     /// A theme value was non-finite, or a text size not a positive normal `f32`, and was

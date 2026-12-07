@@ -37,7 +37,6 @@ pub fn family_label(stated: &str, drawn: Option<&str>) -> String {
 
 /// What a toolkit draws text of a theme's stated family in.
 #[derive(Clone, Copy, Debug, PartialEq)]
-#[cfg_attr(feature = "facet", repr(u8))]
 pub enum DrawnFamily<'a> {
     /// The stated family, under whatever name the font database files it,
     /// or the toolkit does not say.

@@ -316,7 +316,6 @@ impl SwitchLook {
 /// Where a switch of a 0.8.0 theme takes its label's colour
 /// ([`SwitchLook::label_home`]).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[cfg_attr(feature = "facet", repr(u8))]
 #[non_exhaustive]
 pub enum SwitchLabelHome {
     /// `switch.label(NONE).color`.

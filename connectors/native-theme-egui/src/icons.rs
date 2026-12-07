@@ -21,7 +21,6 @@ use crate::ThemeAtlas;
 /// ([`icon_size`](crate::icon_size), the theme's `icons.sizes`). egui has no
 /// icon-size vocabulary of its own (spec §9.4).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(feature = "facet", repr(u8))]
 #[non_exhaustive]
 pub enum IconContext {
     /// Small icon size for inline use: `icons.sizes.small`.

@@ -54,7 +54,6 @@ impl Handoff {
 
 /// Why [`ThemeWatcher::system_rebuild`] built no atlas.
 #[derive(Debug)]
-#[cfg_attr(feature = "facet", repr(u8))]
 #[non_exhaustive]
 pub enum RebuildError {
     /// The desktop's theme could not be read (`native_theme::Theme::from_system`).

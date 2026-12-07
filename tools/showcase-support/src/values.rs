@@ -216,7 +216,6 @@ pub fn home_value(
 
 /// A part's style as a query or a getter returns it, by the part's kind.
 #[derive(Clone, Debug, PartialEq)]
-#[cfg_attr(feature = "facet", repr(u8))]
 pub enum Styled {
     /// A part.
     Part(PartStyle),
