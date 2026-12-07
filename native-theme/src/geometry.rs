@@ -117,6 +117,7 @@ impl Corners {
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum CornerRadius {
     /// Square corners.
     #[default]
@@ -154,6 +155,7 @@ pub enum CornerRadius {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum CornerCurve {
     /// A circular arc.
     #[default]
@@ -165,6 +167,7 @@ pub enum CornerCurve {
 /// A part's outline.
 #[derive(Clone, Debug, Default, PartialEq)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum Stroke {
     /// No outline.
     #[default]
@@ -306,6 +309,7 @@ pub struct StrokeSide {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum StrokeAlign {
     /// Inside the edge.
     #[default]
@@ -392,6 +396,7 @@ impl Default for Transform {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum Cursor {
     /// The platform's default arrow.
     #[default]

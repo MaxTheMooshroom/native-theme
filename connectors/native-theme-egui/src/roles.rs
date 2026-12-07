@@ -23,6 +23,7 @@
 /// vocabularies.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[non_exhaustive]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum Role {
     /// The window: `ResolvedTheme::window`.
     Window,
@@ -88,6 +89,7 @@ pub enum Role {
 /// invert a condition.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[non_exhaustive]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum RoleVariant {
     /// Resting appearance.
     #[default]
@@ -132,6 +134,7 @@ pub enum RoleVariant {
 /// egui 0.37's unified `egui::Panel`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[non_exhaustive]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum Surface {
     /// `Window::frame` (`egui/src/containers/window.rs:265`).
     ///
@@ -182,6 +185,7 @@ pub enum Surface {
 /// Which side a `Panel` is anchored to. Exhaustive on purpose: four sides is a closed fact of
 /// 2-D screen geometry, not an API taxonomy that can churn.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum PanelSide {
     /// Anchored to the left edge (`Panel::left`).
     Left,
@@ -198,6 +202,7 @@ pub enum PanelSide {
 /// defines no such style.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[non_exhaustive]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum TextRole {
     /// Caption / small label text: `typography.caption`.
     Caption,

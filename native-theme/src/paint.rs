@@ -8,6 +8,7 @@ use super::color::Color;
 /// What fills an area: nothing, one colour, or a stack of layers.
 #[derive(Clone, Debug, Default, PartialEq)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum Paint {
     /// No fill.
     #[default]
@@ -95,6 +96,7 @@ pub struct ComplexPaint {
 #[derive(Clone, Debug, PartialEq)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum PaintLayer {
     /// One colour.
     Solid {
@@ -163,6 +165,7 @@ pub struct GradientStop {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum BlendMode {
     /// Source-over.
     #[default]
@@ -235,6 +238,7 @@ impl MaterialSpec {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum MaterialKind {
     /// Windows 11 Mica.
     Mica,

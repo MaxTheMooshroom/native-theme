@@ -39,6 +39,7 @@ bit_set!(EdgeFlags, u8);
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum CaptionButtonKind {
     /// Closes the window.
     Close,

@@ -98,6 +98,7 @@ use std::thread::JoinHandle;
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum ThemeChangeEvent {
     /// The OS theme changed.
     Changed,

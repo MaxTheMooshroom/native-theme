@@ -106,6 +106,7 @@ pub struct AccentColors {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum RoleOrigin {
     /// The platform's own token for the role.
     Native,

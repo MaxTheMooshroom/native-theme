@@ -49,6 +49,7 @@ pub mod values;
 /// The showcase a call is for, where its name or its capture script goes
 /// into a text, an app id or the layout dump.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum Kind {
     /// The gpui connector's showcase.
     Gpui,

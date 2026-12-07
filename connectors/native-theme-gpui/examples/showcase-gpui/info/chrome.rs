@@ -228,6 +228,7 @@ fn title_bar_notes(info: WidgetInfo, inactive: bool) -> WidgetInfo {
 
 /// What the application's menus sit in, and so what shows through them.
 #[derive(Clone, Copy)]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum MenuHost {
     /// The menu-bar row, under the window manager's frame.
     Row,
@@ -1877,6 +1878,7 @@ pub(super) fn pressed_menu_edge(
 /// How a Dialog enters, as `geometry::dialog_entrance` gives the installed
 /// 0.8.0 theme's `dialog.entrance` (`demo::entrance_of`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum ThemedEntrance {
     /// The theme states an entrance without motion, which the Dialog takes
     /// as `DialogEntrance::None`.

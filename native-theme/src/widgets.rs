@@ -35,6 +35,7 @@ use super::window::WindowChrome;
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum WidgetOrigin {
     /// The platform's own control, styled from its sources.
     Native,

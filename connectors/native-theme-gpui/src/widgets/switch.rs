@@ -317,6 +317,7 @@ impl SwitchLook {
 /// ([`SwitchLook::label_home`]).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[non_exhaustive]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum SwitchLabelHome {
     /// `switch.label(NONE).color`.
     Rest,

@@ -67,6 +67,7 @@ impl FocusIndicator {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum FocusKind {
     /// A ring around the part.
     #[default]
@@ -92,6 +93,7 @@ pub enum FocusKind {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum FocusTrigger {
     /// Only when the focus came from the keyboard.
     KeyboardOnly,
@@ -442,6 +444,7 @@ pub struct TextDecoration {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum DecorationKind {
     /// No line.
     #[default]
@@ -463,6 +466,7 @@ pub enum DecorationKind {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum FontStyle {
     /// Upright.
     #[default]
@@ -483,6 +487,7 @@ pub enum FontStyle {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum FontSize {
     /// Typographic points (1/72 inch).
     Pt(f32),
@@ -629,6 +634,7 @@ bit_set!(IconStated, u8);
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum IconRenderingMode {
     /// One colour.
     #[default]

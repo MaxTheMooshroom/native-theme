@@ -563,6 +563,7 @@ impl KdeStateEffects {
 /// KDE's intensity effect.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum KdeIntensityEffect {
     /// None.
     #[default]
@@ -578,6 +579,7 @@ pub enum KdeIntensityEffect {
 /// KDE's colour effect.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum KdeColorEffect {
     /// None.
     #[default]
@@ -593,6 +595,7 @@ pub enum KdeColorEffect {
 /// KDE's contrast effect.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum KdeContrastEffect {
     /// None.
     #[default]

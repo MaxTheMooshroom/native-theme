@@ -46,6 +46,7 @@ use crate::IconSet;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum Preset {
     /// GNOME's Adwaita.
     Adwaita,

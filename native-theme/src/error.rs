@@ -7,6 +7,7 @@ use std::fmt;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum ErrorKind {
     /// A platform reader or watcher is unavailable or failed, or a needed
     /// Cargo feature is off.
@@ -29,6 +30,7 @@ pub enum ErrorKind {
 #[derive(Debug)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum Error {
     /// A Cargo feature the call needs is not enabled.
     FeatureDisabled {

@@ -1233,6 +1233,7 @@ fn to_rgba(color: Hsla) -> native_theme::Color {
 /// image in its own colours too.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[non_exhaustive]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum IconUse {
     /// Only an icon a mask of one colour carries as it is.
     Mask,

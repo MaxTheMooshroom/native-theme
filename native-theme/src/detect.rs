@@ -33,6 +33,7 @@ pub(crate) const SUBPROCESS_TIMEOUT: std::time::Duration = std::time::Duration::
 #[non_exhaustive]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum LinuxDesktop {
     /// KDE Plasma desktop.
     Kde,

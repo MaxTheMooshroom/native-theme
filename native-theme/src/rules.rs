@@ -21,6 +21,7 @@ use super::window::EdgeFlags;
 #[derive(Clone, Debug, PartialEq)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum PartProp {
     /// `fill`.
     Fill(Paint),
@@ -60,6 +61,7 @@ pub enum PartProp {
 #[derive(Clone, Debug, PartialEq)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum TextProp {
     /// `family`.
     Family(Arc<str>),
@@ -90,6 +92,7 @@ pub enum TextProp {
 #[derive(Clone, Debug, PartialEq)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum IconProp {
     /// `size`.
     Size(f32),

@@ -8,6 +8,7 @@ use crate::schema::THEME_TABLE;
 /// suitable for `cargo::error=` output.
 #[derive(Debug, Clone)]
 #[non_exhaustive]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum BuildError {
     /// A role declared in the master TOML is missing from a theme mapping file.
     MissingRole {

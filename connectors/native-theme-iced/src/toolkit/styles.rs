@@ -2450,6 +2450,7 @@ pub(crate) fn panel_from(
 /// `segmented_control.segment(NONE).corners`: a segment rounds the corners it shares with the
 /// control's outline and no others.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum SegmentPosition {
     /// The leftmost of several segments: its left corners are rounded.
     First,

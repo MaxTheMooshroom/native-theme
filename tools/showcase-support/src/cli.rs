@@ -170,6 +170,7 @@ impl CliArgs {
 
 /// A file a run writes before it quits.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum Output {
     /// `--dump-layout`'s layout dump ([`crate::dump`]).
     Dump,
@@ -251,6 +252,7 @@ pub fn parse_point(value: &str) -> Option<(u16, u16)> {
 
 /// The colour-mode picker's rows: follow the OS, or a fixed mode.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum ColorModeChoice {
     /// Follow the OS's colour mode.
     System,
@@ -332,6 +334,7 @@ pub fn color_mode(variant: &str) -> Result<ColorModeChoice, String> {
 
 /// The theme `--theme` names: the desktop's own (`default`), or a preset.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum ThemeKey {
     /// `default`: the desktop's own theme.
     Default,
@@ -418,6 +421,7 @@ pub const NO_PALETTE: &str = "none";
 
 /// The icon-theme picker's row `--icon-set` names.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum IconPick {
     /// `default`: the icons follow the theme again, re-derived at each theme
     /// installed (`native_theme::icons::default_icon_choice`).

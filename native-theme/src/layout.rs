@@ -45,6 +45,7 @@ pub struct LayoutMetrics {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum DialogButtonOrder {
     /// Primary button at the trailing (right) end: GNOME, macOS, iOS.
     PrimaryRight,
@@ -61,6 +62,7 @@ pub enum DialogButtonOrder {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum ArrowSide {
     /// Before the title, at the row's start: KDE, macOS.
     Leading,
@@ -77,6 +79,7 @@ pub enum ArrowSide {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum LabelSide {
     /// Before the track: GNOME, Android, macOS, iOS.
     Leading,
@@ -93,6 +96,7 @@ pub enum LabelSide {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum TabIndicatorSide {
     /// Along the tab's top edge, away from its page: KDE.
     Top,

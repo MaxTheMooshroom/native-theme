@@ -27,6 +27,7 @@ pub struct Transition {
     serde(rename_all = "snake_case", deny_unknown_fields)
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum Timing {
     /// Linear.
     #[default]
@@ -83,6 +84,7 @@ pub struct CaretSpec {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum CaretShape {
     /// A vertical bar.
     Bar,
@@ -151,6 +153,7 @@ pub struct MotionTokens {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum DialogEntranceStyle {
     /// Fades in while scaling up to its full size: Windows, GNOME, Material.
     ScaleFade,
@@ -171,6 +174,7 @@ pub enum DialogEntranceStyle {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum ThemeChangePolicy {
     /// At once.
     Instant,

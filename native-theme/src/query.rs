@@ -171,6 +171,7 @@ impl ThemeContext {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum Scheme {
     /// Light.
     #[default]
@@ -188,6 +189,7 @@ pub enum Scheme {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum Contrast {
     /// The platform's normal contrast.
     #[default]
@@ -207,6 +209,7 @@ pub enum Contrast {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum MotionPreference {
     /// Full motion.
     #[default]
@@ -225,6 +228,7 @@ pub enum MotionPreference {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum Direction {
     /// Left to right.
     #[default]
@@ -302,6 +306,7 @@ bit_set!(WidgetState, u32);
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum ControlSize {
     /// Mini.
     Mini,
@@ -325,6 +330,7 @@ pub enum ControlSize {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum Surface {
     /// A window's background.
     #[default]
@@ -359,6 +365,7 @@ pub enum Surface {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum GroupPosition {
     /// Not in a group.
     #[default]
@@ -379,6 +386,7 @@ pub enum GroupPosition {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum Orientation {
     /// Horizontal.
     #[default]
@@ -513,6 +521,7 @@ impl<V: Default> From<WidgetState> for StyleQuery<V> {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum ButtonVariant {
     /// The standard button.
     #[default]
@@ -542,6 +551,7 @@ pub enum ButtonVariant {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum ButtonShape {
     /// The platform's default shape.
     #[default]
@@ -650,6 +660,7 @@ impl From<ButtonVariant> for ButtonQuery {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum InputVariant {
     /// The standard field.
     #[default]
@@ -682,6 +693,7 @@ impl From<InputVariant> for InputQuery {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum TabVariant {
     /// The standard tab.
     #[default]
@@ -712,6 +724,7 @@ impl From<TabVariant> for TabQuery {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum ListVariant {
     /// A plain list.
     #[default]

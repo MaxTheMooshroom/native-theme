@@ -170,6 +170,7 @@ impl TextRendering {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum Antialiasing {
     /// None.
     None,
@@ -189,6 +190,7 @@ pub enum Antialiasing {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum FontHinting {
     /// None.
     None,
@@ -210,6 +212,7 @@ pub enum FontHinting {
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum SubpixelOrder {
     /// No subpixel order.
     None,

@@ -22,6 +22,7 @@ use crate::ThemeAtlas;
 /// icon-size vocabulary of its own (spec §9.4).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[non_exhaustive]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum IconContext {
     /// Small icon size for inline use: `icons.sizes.small`.
     Small,

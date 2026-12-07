@@ -249,6 +249,7 @@ impl From<&native_theme::ResolvedTheme> for ThemeIcons {
 /// the handle's icon resolver gives gpui-component.
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[non_exhaustive]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum IconAnswer {
     /// The served set's icon for this name: the path the handle's asset
     /// source serves it at.
@@ -268,6 +269,7 @@ pub enum IconAnswer {
 #[allow(clippy::large_enum_variant)]
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[non_exhaustive]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum WidgetIconsReport {
     /// [`WidgetIcons::install`] never ran for this handle, so no resolver asks
     /// it.

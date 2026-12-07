@@ -38,6 +38,7 @@ use std::borrow::Cow;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum IconRole {
     // Dialog / Alert (6)
     /// Warning indicator for dialogs
@@ -322,6 +323,7 @@ impl IconRole {
 #[non_exhaustive]
 #[must_use]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum IconData {
     /// SVG content as raw bytes (from freedesktop themes, bundled icon sets).
     ///
@@ -477,6 +479,7 @@ impl TryFrom<RawRgbaData> for RgbaData {
 )]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[non_exhaustive]
+#[cfg_attr(feature = "facet", repr(u8))]
 pub enum IconSet {
     /// Apple SF Symbols (macOS, iOS).
     SfSymbols,
